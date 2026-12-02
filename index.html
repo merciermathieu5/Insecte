@@ -89,6 +89,19 @@ textarea{width:100%;min-height:150px;margin-top:8px;resize:vertical;border-radiu
 .dots{display:flex;gap:6px;margin-top:10px}.dots i{width:22px;height:22px;border-radius:50%;border:1px solid #0003}
 .ctl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px 18px}
 .ctl label{display:grid;gap:6px;font-size:14px;color:var(--mut);font-weight:400}
+.ctl label>span{display:flex;justify-content:space-between;gap:8px}
+.ctl .v{color:var(--ink);font-weight:600}
+.ctl label.ck{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font-size:15px}
+.ctl label.ck input{width:20px;height:20px;accent-color:var(--acc);margin:0;flex:none}
+.chead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.chead h2{margin:0}
+.hintc{margin:6px 0 10px}
+.grp{border-top:1px solid var(--line)}
+.grp>summary{min-height:50px;display:flex;align-items:center;gap:12px;cursor:pointer;font:600 18px/1.2 Fraunces,Georgia,serif;list-style:none}
+.grp>summary::-webkit-details-marker{display:none}
+.grp>summary::before{content:"+";flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:500 17px/1 "Instrument Sans",sans-serif;color:var(--mut)}
+.grp[open]>summary::before{content:"\2212"}
+.grp>.ctl{padding:4px 0 20px}
 .ctl select,.exp select,.ctl input[type=text]{min-height:44px;border-radius:10px;border:1px solid var(--line);background:#0a2023;padding:0 10px;font-size:16px;color:var(--ink);width:100%}
 .ctl input[type=range]{width:100%;accent-color:var(--acc);height:28px}
 .ctl input[type=color]{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;background:#0a2023;padding:4px;cursor:pointer}
@@ -172,8 +185,9 @@ footer{padding:8px max(4vw,16px) 36px;color:var(--mut);font-size:14px;max-width:
 <section class="band">
   <div class="low">
     <div class="card">
-      <h2 data-t="adjust"></h2>
-      <div class="ctl" id="ctl"></div>
+      <div class="chead"><h2 data-t="adjust"></h2><button class="tg" id="bMut" type="button" data-t="mut"></button></div>
+      <p class="st note hintc" data-t="ctlHint"></p>
+      <div id="ctl"></div>
     </div>
     <div class="col">
       <div class="card">
@@ -2125,9 +2139,15 @@ const TXT={fr:{
  sSaved:"Fichier {f} enregistré.",sDeclined:"Téléchargement annulé.",sRate:"Une demande de téléchargement est déjà ouverte. Réessaie dans un instant.",
  sHost:"Cette application ne peut pas enregistrer de fichiers. Ouvre la page dans un navigateur.",sUnavail:"Le téléchargement n'est pas disponible dans cette vue.",sSent:"Fichier {f} envoyé dans tes téléchargements.",
  tType:"Type",tFinish:"Fini",tSize:"Taille",tNoSize:"non précisée",tAnalysis:"Analyse",tKw:"mots-clés",tBy:"Récolté par",rm:"Retirer {n}",
- c:{name:"Nom du spécimen",order:"Type",finish:"Fini",pattern:"Motif du corps",wpattern:"Motif des ailes",body:"Couleur du corps",body2:"Couleur du motif",wingC:"Couleur des ailes",wing2:"Ailes, seconde couleur",eyeC:"Yeux",legC:"Pattes",abL:"Longueur de l'abdomen",abW:"Largeur de l'abdomen",legL:"Longueur des pattes",antL:"Longueur des antennes",span:"Envergure",eye:"Taille des yeux",eyeN:"Nombre d'yeux",fuzz:"Pilosité"},
+ mut:"Mutation au hasard",ctlHint:"Change tout ce que tu veux. Pour repartir de ta description, clique sur Générer le spécimen.",
+ gShape:"Forme du corps",gHead:"Tête",gLegs:"Pattes",gWings:"Ailes",gCol:"Couleurs et motifs",gTime:"Couleur qui change avec le temps",gExtra:"Détails",
+ c:{name:"Nom du spécimen",order:"Type",finish:"Fini",pattern:"Motif du corps",wpattern:"Motif des ailes",body:"Couleur du corps",body2:"Couleur du motif",wingC:"Couleur des ailes",wing2:"Ailes, seconde couleur",eyeC:"Yeux",legC:"Pattes",abL:"Longueur de l'abdomen",abW:"Largeur de l'abdomen",legL:"Longueur des pattes",antL:"Longueur des antennes",span:"Envergure",eye:"Taille des yeux",eyeN:"Nombre d'yeux",fuzz:"Pilosité",head:"Taille de la tête",thL:"Longueur du thorax",thW:"Largeur du thorax",abH:"Hauteur de l'abdomen",taper:"Abdomen effilé",waist:"Taille de guêpe",eyeVar:"Yeux de tailles variées",eyeGlow:"Yeux lumineux",antN:"Nombre d'antennes",ant:"Forme des antennes",mouth:"Pièces buccales",horns:"Nombre de cornes",legN:"Nombre de pattes",legT:"Épaisseur des pattes",jump:"Pattes arrière sauteuses",raptor:"Pattes avant ravisseuses",legMulti:"Pattes à bandes de couleur",legC2:"Pattes, seconde couleur",wings:"Type d'ailes",wshape:"Forme des ailes",pairs:"Paires d'ailes",wopa:"Opacité des ailes",thC:"Thorax",headC:"Tête",underC:"Dessous du corps",clawC:"Griffes et épines",antC:"Antennes",spikes:"Épines sur le dos",tail:"Bout de l'abdomen",glow:"Abdomen lumineux",shift:"Effet",shiftSp:"Vitesse",shiftC:"Couleur visée",shiftOn:"Parties touchées"},
  e:{finish:{matte:"Mat",glossy:"Brillant",metallic:"Métallique",iridescent:"Irisé"},pattern:{none:"Aucun",stripes:"Rayures",bands:"Bandes larges",spots:"Taches"},
-    wpattern:{none:"Aucun",veins:"Nervures et bordure",eyespots:"Ocelles",bands:"Bandes",spots:"Taches",stripes:"Rayures"}}
+    wpattern:{none:"Aucun",veins:"Nervures et bordure",eyespots:"Ocelles",bands:"Bandes",spots:"Taches",stripes:"Rayures"},
+    wings:{none:"Aucune",elytra:"Élytres (étuis rigides)",membranous:"Transparentes",scaled:"À écailles (papillon)"},wshape:{rounded:"Arrondies",pointed:"Pointues",tailed:"À queue",bee:"Courtes",dragon:"Longues et fines"},
+    ant:{filiform:"Fines",clubbed:"En massue",feathery:"Plumeuses",elbowed:"Coudées",short:"Courtes"},mouth:{none:"Aucune",small:"Petites mandibules",large:"Grandes mandibules",proboscis:"Trompe enroulée",needle:"Rostre piqueur"},
+    tail:{none:"Rien",stinger:"Dard",cerci:"Cerques",pincers:"Pinces",filaments:"Trois filaments"},
+    shift:{none:"Aucun",rainbow:"Arc-en-ciel",pulse:"Va-et-vient de teinte",chameleon:"Caméléon (vers une autre couleur)"},shiftOn:{all:"Tout l'insecte",body:"Corps et pattes",wings:"Ailes seulement"}}
 },en:{
  tagline:"Describe an insect in English or French. It takes shape in three dimensions, ready to export as an image or a video.",
  cvAria:"Three-dimensional specimen. Drag to rotate it.",hint:"Drag to rotate, scroll or pinch to zoom",
@@ -2156,9 +2176,15 @@ const TXT={fr:{
  sSaved:"File {f} saved.",sDeclined:"Download cancelled.",sRate:"A download request is already open. Try again in a moment.",
  sHost:"This app cannot save files. Open the page in a browser.",sUnavail:"Downloads are not available in this view.",sSent:"File {f} sent to your downloads.",
  tType:"Type",tFinish:"Finish",tSize:"Size",tNoSize:"not specified",tAnalysis:"Analysis",tKw:"keywords",tBy:"Collected by",rm:"Remove {n}",
- c:{name:"Specimen name",order:"Type",finish:"Finish",pattern:"Body pattern",wpattern:"Wing pattern",body:"Body colour",body2:"Pattern colour",wingC:"Wing colour",wing2:"Wings, second colour",eyeC:"Eyes",legC:"Legs",abL:"Abdomen length",abW:"Abdomen width",legL:"Leg length",antL:"Antenna length",span:"Wingspan",eye:"Eye size",eyeN:"Number of eyes",fuzz:"Fuzz"},
+ mut:"Random mutation",ctlHint:"Change anything you like. To start again from your description, click Generate specimen.",
+ gShape:"Body shape",gHead:"Head",gLegs:"Legs",gWings:"Wings",gCol:"Colours and patterns",gTime:"Colour that changes over time",gExtra:"Details",
+ c:{name:"Specimen name",order:"Type",finish:"Finish",pattern:"Body pattern",wpattern:"Wing pattern",body:"Body colour",body2:"Pattern colour",wingC:"Wing colour",wing2:"Wings, second colour",eyeC:"Eyes",legC:"Legs",abL:"Abdomen length",abW:"Abdomen width",legL:"Leg length",antL:"Antenna length",span:"Wingspan",eye:"Eye size",eyeN:"Number of eyes",fuzz:"Fuzz",head:"Head size",thL:"Thorax length",thW:"Thorax width",abH:"Abdomen height",taper:"Tapered abdomen",waist:"Wasp waist",eyeVar:"Eyes of different sizes",eyeGlow:"Glowing eyes",antN:"Number of antennae",ant:"Antenna shape",mouth:"Mouthparts",horns:"Number of horns",legN:"Number of legs",legT:"Leg thickness",jump:"Jumping hind legs",raptor:"Grasping front legs",legMulti:"Colour-banded legs",legC2:"Legs, second colour",wings:"Wing type",wshape:"Wing shape",pairs:"Pairs of wings",wopa:"Wing opacity",thC:"Thorax",headC:"Head",underC:"Underside",clawC:"Claws and spikes",antC:"Antennae",spikes:"Spikes on the back",tail:"Tip of the abdomen",glow:"Glowing abdomen",shift:"Effect",shiftSp:"Speed",shiftC:"Target colour",shiftOn:"Parts affected"},
  e:{finish:{matte:"Matte",glossy:"Glossy",metallic:"Metallic",iridescent:"Iridescent"},pattern:{none:"None",stripes:"Stripes",bands:"Wide bands",spots:"Spots"},
-    wpattern:{none:"None",veins:"Veins and border",eyespots:"Eyespots",bands:"Bands",spots:"Spots",stripes:"Stripes"}}
+    wpattern:{none:"None",veins:"Veins and border",eyespots:"Eyespots",bands:"Bands",spots:"Spots",stripes:"Stripes"},
+    wings:{none:"None",elytra:"Wing covers (elytra)",membranous:"Transparent",scaled:"Scaled (butterfly)"},wshape:{rounded:"Rounded",pointed:"Pointed",tailed:"With tails",bee:"Short",dragon:"Long and narrow"},
+    ant:{filiform:"Thin",clubbed:"Clubbed",feathery:"Feathery",elbowed:"Elbowed",short:"Short"},mouth:{none:"None",small:"Small mandibles",large:"Large mandibles",proboscis:"Coiled proboscis",needle:"Piercing beak"},
+    tail:{none:"Nothing",stinger:"Stinger",cerci:"Cerci",pincers:"Pincers",filaments:"Three filaments"},
+    shift:{none:"None",rainbow:"Rainbow",pulse:"Hue swing",chameleon:"Chameleon (towards another colour)"},shiftOn:{all:"Whole insect",body:"Body and legs",wings:"Wings only"}}
 }};
 let lang=store.get('insectarium.lang');
 if(lang!=='fr'&&lang!=='en')lang=String(navigator.language||'fr').toLowerCase().startsWith('en')?'en':'fr';
@@ -2181,12 +2207,12 @@ const BASE={order:'beetle',name:'',mm:0,head:.3,thL:.5,thW:.5,thH:.4,abL:1,abW:.
   body:'#2b2b2b',body2:'#111111',thC:'',headC:'',pattern:'none',finish:'glossy',eye:.1,eyeC:'#0a0a0a',
   ant:'filiform',antL:.6,legL:.8,legT:1,legC:'#1a1a1a',jump:0,raptor:0,
   wings:'elytra',pairs:2,span:1.2,wshape:'bee',wingC:'#ffffff',wing2:'#2a2018',wpattern:'none',wopa:.3,
-  mouth:'small',tail:'none',fuzz:0,glow:0,eyeN:2,eyeVar:0,eyeGlow:0,clawC:'',antC:'',underC:'',legCols:[]};
+  mouth:'small',tail:'none',fuzz:0,glow:0,eyeN:2,eyeVar:0,eyeGlow:0,clawC:'',antC:'',underC:'',legCols:[],legN:3,antN:2,horns:0,spikes:0,shift:'none',shiftSp:.25,shiftC:'#3a7bd5',shiftOn:'all'};
 const P={
  beetle:{head:.26,thL:.42,thW:.62,thH:.42,abL:1,abW:.74,abH:.56,taper:.25,body:'#0f6b4f',wingC:'#0f6b4f',wing2:'#083a2b',finish:'metallic',ant:'clubbed',antL:.35,legL:.75,legT:1.2},
  ladybug:{head:.2,thL:.3,thW:.6,thH:.4,abL:.8,abW:.86,abH:.7,taper:.05,body:'#141414',thC:'#141414',headC:'#141414',wingC:'#d81e1e',wing2:'#0c0c0c',wpattern:'spots',ant:'clubbed',antL:.22,legL:.55},
  stag:{head:.36,thL:.44,thW:.7,thH:.42,abL:1.05,abW:.72,abH:.5,taper:.3,body:'#2a140c',wingC:'#4a2416',wing2:'#2a140c',ant:'elbowed',antL:.45,legL:.9,legT:1.2,mouth:'large'},
- rhino:{head:.3,thL:.5,thW:.72,thH:.5,abL:1.05,abW:.78,abH:.6,taper:.2,body:'#2b1a10',wingC:'#5a3a1c',wing2:'#2b1a10',ant:'clubbed',antL:.3,legL:.85,legT:1.3,mouth:'horn'},
+ rhino:{head:.3,thL:.5,thW:.72,thH:.5,abL:1.05,abW:.78,abH:.6,taper:.2,body:'#2b1a10',wingC:'#5a3a1c',wing2:'#2b1a10',ant:'clubbed',antL:.3,legL:.85,legT:1.3,horns:2},
  firefly:{head:.2,thL:.36,thW:.46,thH:.3,abL:1.1,abW:.46,abH:.34,taper:.3,body:'#1a1a1a',thC:'#c9562a',wingC:'#2a2320',wing2:'#c9a63a',finish:'matte',antL:.5,legL:.6,glow:1},
  butterfly:{head:.2,thL:.42,thW:.26,thH:.26,abL:.85,abW:.17,abH:.17,taper:.6,body:'#1b1410',finish:'matte',fuzz:.45,wings:'scaled',span:1.9,wshape:'rounded',wingC:'#f08a1c',wing2:'#15100c',wpattern:'veins',ant:'clubbed',antL:.75,legL:.6,legT:.6,mouth:'proboscis',eye:.09},
  moth:{head:.22,thL:.45,thW:.38,thH:.34,abL:.85,abW:.3,abH:.28,taper:.55,body:'#8a7558',finish:'matte',fuzz:1,wings:'scaled',span:1.6,wshape:'pointed',wingC:'#a08a68',wing2:'#4a3a2a',wpattern:'bands',ant:'feathery',antL:.5,legL:.6,legT:.7,mouth:'none',eye:.09},
@@ -2217,10 +2243,10 @@ const LAB={fr:{},en:{}};ORD.forEach(o=>{LAB.fr[o[0]]=o[1];LAB.en[o[0]]=o[2]});
 const olab=o=>LAB[lang][o]||LAB.fr[o], nm=s=>s.name||olab(s.order);
 const ENUM={finish:{matte:1,glossy:1,metallic:1,iridescent:1},pattern:{none:1,stripes:1,bands:1,spots:1},wpattern:{none:1,veins:1,eyespots:1,bands:1,spots:1,stripes:1},
  ant:{filiform:1,clubbed:1,feathery:1,elbowed:1,short:1},wings:{none:1,elytra:1,membranous:1,scaled:1},wshape:{rounded:1,pointed:1,tailed:1,dragon:1,bee:1},
- mouth:{none:1,small:1,large:1,horn:1,proboscis:1,needle:1},tail:{none:1,stinger:1,cerci:1,pincers:1,filaments:1}};
+ mouth:{none:1,small:1,large:1,proboscis:1,needle:1},tail:{none:1,stinger:1,cerci:1,pincers:1,filaments:1},shift:{none:1,rainbow:1,pulse:1,chameleon:1},shiftOn:{all:1,body:1,wings:1}};
 const NUM={mm:[0,300],head:[.14,.45],thL:[.25,1.4],thW:[.08,.8],thH:[.08,.65],abL:[.4,2.4],abW:[.08,1],abH:[.08,.8],taper:[0,.8],waist:[0,1],eye:[.04,.24],
- antL:[.05,1.4],legL:[.3,1.8],legT:[.35,1.6],jump:[0,1],raptor:[0,1],pairs:[1,2],span:[.5,2.6],wopa:[.1,.9],fuzz:[0,1],glow:[0,1],eyeN:[1,12],eyeVar:[0,1],eyeGlow:[0,1]};
-const COLK=['body','body2','thC','headC','eyeC','legC','wingC','wing2','clawC','antC','underC'], OPTC=['thC','headC','clawC','antC','underC'];
+ antL:[.05,1.4],legL:[.3,1.8],legT:[.35,1.6],jump:[0,1],raptor:[0,1],pairs:[1,2],span:[.5,2.6],wopa:[.1,.9],fuzz:[0,1],glow:[0,1],eyeN:[1,12],eyeVar:[0,1],eyeGlow:[0,1],legN:[1,6],antN:[0,4],horns:[0,3],spikes:[0,12],shiftSp:[.05,1.5]};
+const COLK=['body','body2','thC','headC','eyeC','legC','wingC','wing2','clawC','antC','underC','shiftC'], OPTC=['thC','headC','clawC','antC','underC'];
 const HEX=/^#[0-9a-f]{6}$/i;
 const preset=o=>Object.assign({},BASE,P[o]||P.beetle,{order:P[o]?o:'beetle'});
 /* Rend sûre toute fiche venue de Claude, d'une sauvegarde, du stockage local ou de l'analyse */
@@ -2228,7 +2254,8 @@ function clean(o,from){
   o=o&&typeof o==='object'?o:{};
   const s=preset(String(o.order||''));
   for(const k in NUM){const v=Number(o[k]);if(o[k]!=null&&o[k]!==''&&isFinite(v))s[k]=clamp(v,NUM[k][0],NUM[k][1])}
-  for(const k of ['jump','raptor','pairs','glow','eyeN','eyeVar','eyeGlow'])s[k]=Math.round(s[k]);
+  for(const k of ['jump','raptor','pairs','glow','eyeN','eyeVar','eyeGlow','legN','antN','horns','spikes'])s[k]=Math.round(s[k]);
+  if(o.mouth==='horn'&&o.horns==null)s.horns=Math.max(s.horns,2);   /* anciennes fiches : la corne était une pièce buccale */
   for(const k in ENUM)if(typeof o[k]==='string'&&ENUM[k][o[k]])s[k]=o[k];
   for(const k of COLK){if(typeof o[k]==='string'&&HEX.test(o[k]))s[k]=o[k].toLowerCase();else if(o[k]===''&&OPTC.includes(k))s[k]=''}
   s.legCols=(Array.isArray(o.legCols)?o.legCols:[]).filter(c=>typeof c==='string'&&HEX.test(c)).slice(0,6).map(c=>c.toLowerCase());
@@ -2280,6 +2307,12 @@ function parseLocal(text){
   for(const m of t.matchAll(/\b(dark|sombres?|fonce[es]*)\b/g)){const a=m.index,b=a+m[0].length;if(!cols.some(c=>c.a<=b+2&&c.b>=a-2))cols.push({hex:'#161616',a,b,i:-1})}
   cols.sort((x,y)=>x.a-y.a||x.b-y.b);
   for(let i=0;i<cols.length-1;i++)if(cols[i+1].a-cols[i].b<=1){const lo=cols[i].i<cols[i+1].i?i:i+1,keep=cols[lo===i?i+1:i];keep.glow=keep.glow||cols[lo].glow;cols.splice(lo,1);i--}
+  /* Couleur qui évolue : « change de couleur », « passe du vert au rouge », « rainbow », « turns from blue to red » */
+  {const rb=t.match(/arc-en-ciel|rainbow/),ch=t.match(/cameleon|chameleon|change(nt|s)? (de |of )?colou?rs?|couleurs? changeantes?|colou?r[- ]chang\w*|shifts? colou?rs?|devien|turns? (\w+ )?(from )?[a-z]+ (to|into)|passe(nt)? (\w+ )?d[eu] |va (\w+ )?d[eu] \w+ (a|au|vers) |fades? (from|to|into)|over time|avec le temps|au fil du temps/),hit=rb||ch;
+   if(hit){s.shift=rb?'rainbow':'chameleon';
+     if(!rb){const n=sn(ch.index),idx=cols.map((x,i)=>i).filter(i=>sn(cols[i].a)===n&&cols[i].a>ch.index);if(idx.length){const k=idx[idx.length-1];s.shiftC=cols[k].hex;cols.splice(k,1)}}
+     if(/lente|lentement|\bslow|graduel|progressiv|gradual/.test(t))s.shiftSp=.1;else if(/rapide|\bfast|quick/.test(t))s.shiftSp=.8;
+     if(/\b(ailes?|wings?)\b/.test(t.slice(Math.max(0,hit.index-45),hit.index+45)))s.shiftOn='wings'}}
   /* 2. Parties du corps nommées dans le texte */
   const parts=[];for(const [k,re] of PW)for(const m of t.matchAll(re))parts.push({k,a:m.index,b:m.index+m[0].length,w:m[0]});
   parts.sort((x,y)=>x.a-y.a);
@@ -2330,6 +2363,21 @@ function parseLocal(text){
     const e=t.slice(m.index+m[0].length,m.index+m[0].length+48).match(/^([^.;!?]*?)\b(eyes?|yeux|oeil)\b/);
     if(e&&!/\b(legs?|pattes?|wings?|ailes?|spots?|points?|taches?|antenn\w*|segments?|mm|cm)\b/.test(e[1])){s.eyeN=NW[m[1]]||parseInt(m[1],10)||2;break}}
   if(/(varying|various|different|differing|assorted|unequal) sizes|tailles? (vari|diff|inegal)|differentes tailles/.test(t))s.eyeVar=1;
+  /* Nombres : « huit pattes », « four antennae », « deux cornes », « 6 spikes » */
+  const OTHER=/\b(legs?|pattes?|wings?|ailes?|eyes?|yeux|oeil|spots?|points?|taches?|antenn\w*|segments?|cornes?|horns?|spikes?|spines?|epines?|mm|cm)\b/;
+  const cnt=re=>{for(const m of t.matchAll(/\b(\d{1,2}|one|single|two|three|four|five|six|seven|eight|nine|ten|twelve|deux|trois|quatre|cinq|sept|huit|neuf|dix|douze)\b/g)){
+    const e=t.slice(m.index+m[0].length,m.index+m[0].length+40).match(new RegExp('^([^.;!?]*?)\\b('+re+')\\b'));
+    if(e&&!OTHER.test(e[1]))return NW[m[1]]||parseInt(m[1],10)||0}return 0};
+  {const n=cnt('legs?|pattes?');if(n)s.legN=clamp(Math.round(n/2),1,6)}
+  if(/sans antennes?|no antenn|without antenn|antennaless/.test(t))s.antN=0;else{const n=cnt('antenn\\w*');if(n)s.antN=clamp(n,1,4)}
+  if(/\bcornes?\b|\bcornu\w*|\bhorns?\b|\bhorned\b/.test(t))s.horns=clamp(cnt('cornes?|horns?')||1,1,3);
+  if(/\b(spikes?|spiked|spiky|spines?|spiny|epines?|epineu\w*|piquants?|pics)\b/.test(t))s.spikes=clamp(cnt('spikes?|spines?|epines?|piquants?|pics')||5,1,12);
+  {const n=cnt('wings?|ailes?');if(n&&s.wings==='membranous')s.pairs=n>=4?2:1}
+  if(/sauteu|jumping|leaping/.test(t))s.jump=1;
+  if(/ravisseu|raptorial|grasping/.test(t))s.raptor=1;
+  if(/\btrompe\b|proboscis/.test(t))s.mouth='proboscis';else if(/\brostre\b|piercing|needle-like/.test(t))s.mouth='needle';
+  if(/\bpinces?\b|pincers|forceps/.test(t)&&!/mandibul|\bjaws?\b/.test(t))s.tail='pincers';else if(/cerques?|\bcerci\b/.test(t))s.tail='cerci';else if(/\bfilaments?\b|long tail|longue queue/.test(t))s.tail='filaments';
+  if(/plumeu|feathery|plumose/.test(t))s.ant='feathery';else if(/en massue|clubbed|club-tipped/.test(t))s.ant='clubbed';else if(/coudee|elbowed/.test(t))s.ant='elbowed';
   if(/poilu|velu|duvet|fourrure|fuzzy|furry|hairy|fluffy/.test(t))s.fuzz=1;
   if(/longues? antennes|antennes? (tres )?longues?|long antenna/.test(t))s.antL*=1.7;
   if(/courtes? antennes|antennes? (tres )?courtes?|short antenna/.test(t))s.antL*=.55;
@@ -2337,7 +2385,6 @@ function parseLocal(text){
   if(/(thick|stout|sturdy|chunky|robust)[^.;]{0,24}\blegs\b|\b(grosses|epaisses|robustes|puissantes) pattes|pattes[^.;,]{0,16}(epaisses|robustes|massives|trapues)/.test(t))s.legT*=1.45;
   if(/(thin|spindly|delicate)[^.;]{0,24}\blegs\b|\b(fines|greles) pattes|pattes[^.;,]{0,16}(fines|greles|minces)/.test(t))s.legT*=.7;
   if(/(grandes?|enormes?|puissantes?) mandibules|mandibules? (enormes|grandes|puissantes)|(large|huge|big) (mandibles|jaws)/.test(t))s.mouth='large';
-  if(/\bcornes?\b|\bhorn/.test(t))s.mouth='horn';
   if(/\bdard\b|aiguillon|\bsting/.test(t))s.tail='stinger';
   if(/sans ailes|wingless|aptere|no wings/.test(t))s.wings='none';
   if(/(gros|grands|enormes|immenses) yeux|yeux (enormes|globuleux|immenses)|(big|large|huge|bulging) (\w+ )?eyes/.test(t))s.eye*=1.2;
@@ -2368,7 +2415,8 @@ Champs :
 - wings : none, elytra (étuis rigides), membranous (transparentes), scaled (papillons). wshape : rounded, pointed, tailed (ailes à écailles) ou dragon, bee (membraneuses). pairs : 1 ou 2. span : longueur d'une aile de 0.5 à 2.6. wopa : opacité des ailes membraneuses de 0.1 à 0.9.
 - Proportions (unités relatives, abdomen moyen = 1) : head 0.14 à 0.45, thL 0.25 à 1.4, thW 0.08 à 0.8, thH 0.08 à 0.65, abL 0.4 à 2.4, abW 0.08 à 1, abH 0.08 à 0.8, taper 0 à 0.8 (abdomen effilé), waist 0 à 1 (taille de guêpe), eye 0.04 à 0.24.
 - ant : filiform, clubbed, feathery, elbowed, short. antL 0.05 à 1.4. legL 0.3 à 1.8. legT (épaisseur) 0.35 à 1.6. jump : 1 si pattes sauteuses. raptor : 1 si pattes ravisseuses.
-- mouth : none, small, large (grandes mandibules), horn, proboscis, needle. tail : none, stinger, cerci, pincers, filaments. glow : 1 si l'abdomen est lumineux.
+- mouth : none, small, large (grandes mandibules), proboscis, needle. horns : nombre de cornes de 0 à 3. spikes : nombre d'épines sur le dos de 0 à 12. legN : nombre de PAIRES de pattes de 1 à 6 (3 pour un insecte normal). antN : nombre d'antennes de 0 à 4.
+- Couleur qui change avec le temps : shift (none, rainbow, pulse, chameleon), shiftSp (vitesse, tours par seconde, 0.05 à 1.5), shiftC ("#rrggbb", couleur visée en mode chameleon), shiftOn (all, body, wings). tail : none, stinger, cerci, pincers, filaments. glow : 1 si l'abdomen est lumineux.
 - eyeN : nombre d'yeux de 1 à 12 (2 par défaut; au-delà, ils forment une couronne autour de la tête). eyeVar : 1 si les yeux sont de tailles variées. eyeGlow : 1 si les yeux sont fluo ou lumineux.
 - legCols : tableau de 2 à 6 couleurs "#rrggbb" si les pattes sont multicolores (une couleur par segment, de la hanche vers la griffe). clawC (griffes), antC (antennes), underC (dessous du corps) : couleurs facultatives.
 N'indique que les champs utiles : les autres prennent les valeurs typiques du plan de corps choisi.
@@ -2381,7 +2429,7 @@ const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;r
 const safeName=n=>(norm(n).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'insecte').slice(0,40);
 
 const calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-const S={spec:null,open:1,openK:1,flap:false,spin:!calm,bg:'vitrine',zoom:1,th:.75,ph:1.05,list:[],cur:-1,user:null};
+const S={og:new Set(['gShape']),spec:null,open:1,openK:1,flap:false,spin:!calm,bg:'vitrine',zoom:1,th:.75,ph:1.05,list:[],cur:-1,user:null};
 let three=null;
 
 if(!T){$('#err').hidden=false}else try{three=initThree()}catch(e){console.error(e);$('#err').hidden=false}
@@ -2407,7 +2455,12 @@ function initThree(){
   const BG={vitrine:['#3f8a84','#0a2022'],planche:['#fffbf1','#d5cab0'],nuit:['#33333f','#040406']},bgTex={};
   for(const k in BG){const c=mk(512,512),x=c.getContext('2d'),g=x.createRadialGradient(256,230,20,256,256,380);g.addColorStop(0,BG[k][0]);g.addColorStop(1,BG[k][1]);x.fillStyle=g;x.fillRect(0,0,512,512);
     bgTex[k]=new T.CanvasTexture(c);bgTex[k].encoding=T.sRGBEncoding}
-  let root=null, wings=[], cy=1, glow=null, fit=[1,1];
+  let root=null, wings=[], cy=1, glow=null, fit=[1,1], cur=null;
+  /* Couleur qui évolue : rotation de teinte ou glissement vers une couleur, calculés dans le shader, partagés par toutes les pièces touchées */
+  const U={uHue:{value:0},uK:{value:0},uTo:{value:new T.Color()}};
+  const GLSL='uniform float uHue;uniform float uK;uniform vec3 uTo;\nvec3 hueRot(vec3 c,float a){const vec3 k=vec3(0.57735);float ca=cos(a);return c*ca+cross(k,c)*sin(a)+k*dot(k,c)*(1.0-ca);}\n';
+  const tint=m=>{if(m.userData.tint)return;m.userData.tint=1;m.customProgramCacheKey=()=>'tint';
+    m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);sh.fragmentShader=GLSL+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n\tdiffuseColor.rgb=max(hueRot(diffuseColor.rgb,uHue),0.0);\n\tdiffuseColor.rgb=mix(diffuseColor.rgb,uTo*(0.35+1.3*dot(diffuseColor.rgb,vec3(0.299,0.587,0.114))),uK);')}};
 
   const tex=c=>{const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=8;return t};
   function mat(c,fin,map,x){
@@ -2513,7 +2566,7 @@ function initThree(){
     for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++){const u=i/nu,v=j/nv,a=v*1.85,k=f(u);pos.push(Math.sin(a)*W*k+.004,Math.cos(a)*H*k-H*f0,-u*len);uv.push(v,1-u)}
     for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a=i*(nv+1)+j,b=a+nv+1;idx.push(a,a+1,b,b,a+1,b+1)}
     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
-    const e=new T.Mesh(g,m);e.castShadow=true;return{mesh:e,y0:H*f0};
+    const e=new T.Mesh(g,m);e.castShadow=true;e.userData.ely=true;return{mesh:e,y0:H*f0};
   }
 
   function build(s){
@@ -2541,8 +2594,9 @@ function initThree(){
       if(s.fuzz>.4)fuzz(g,V(0,yA,zA),s.abW/2,s.abH/2,s.abL/2,Math.round(n*1.3),L*.8,z=>stripe(s.pattern,(1-z)/2)?s.body2:s.body,rnd);
       if(s.fuzz>.6)fuzz(g,V(0,-s.thH*.04,zH),h*.52,h*.46,h*.48,Math.round(n*.25),L*.6,()=>headC,rnd)}
     /* Pièces centrales : corne, trompe, dard, queue */
-    if(s.mouth==='horn'){tube(g,[V(0,h*.3,zH+h*.25),V(0,h*.8,zH+h*.8),V(0,h*1.4,zH+h*.95),V(0,h*1.75,zH+h*.62)],h*.13,h*.035,mDark);
-      tube(g,[V(0,s.thH*.42,s.thL*.2),V(0,s.thH*.8,s.thL*.5),V(0,s.thH*.95,s.thL*.85)],h*.1,h*.03,mDark)}
+    /* Cornes : 1 sur la tête, 2 avec celle du thorax, 3 avec deux cornes latérales */
+    if(s.horns)tube(g,[V(0,h*.3,zH+h*.25),V(0,h*.8,zH+h*.8),V(0,h*1.4,zH+h*.95),V(0,h*1.75,zH+h*.62)],h*.13,h*.035,mDark);
+    if(s.horns===2)tube(g,[V(0,s.thH*.42,s.thL*.2),V(0,s.thH*.8,s.thL*.5),V(0,s.thH*.95,s.thL*.85)],h*.1,h*.03,mDark);
     if(s.mouth==='proboscis'){const pts=[];for(let k=0;k<22;k++){const a=k*.52,r=h*.24*(1-k/28);pts.push(V(0,-h*.42+Math.sin(a)*r,zH+h*.42+Math.cos(a)*r))}tube(g,pts,.014,.007,mDark,60)}
     if(s.mouth==='needle')seg(g,V(0,-h*.25,zH+h*.38),V(0,-h*.6-.2,zH+h*.38+.42),.014,.005,mDark,false);
     if(s.tail==='stinger'){const c=new T.Mesh(new T.ConeGeometry(.022,.2,8),mDark);c.rotation.x=-Math.PI/2;c.position.set(0,yA,zT-.07);g.add(c)}
@@ -2562,39 +2616,49 @@ function initThree(){
     const claws=(G,p,d,r)=>{const L=r*(s.clawC?2.3:2);for(const sg of [-1,1]){const co=Math.cos(.55*sg),si=Math.sin(.55*sg),v=V(d.x*co-d.z*si,-.6,d.x*si+d.z*co).normalize();
       const c=new T.Mesh(new T.ConeGeometry(r*(s.clawC?.42:.34),L,6),mClaw);c.position.copy(p).addScaledVector(v,L*.4);c.quaternion.setFromUnitVectors(Y,v);c.castShadow=true;G.add(c)}};
     /* Yeux : deux sur les côtés, ou une couronne tournée vers l'avant quand il y en a un autre nombre */
-    const mEye=new T.MeshPhysicalMaterial({color:s.eyeC,roughness:.14,clearcoat:1,clearcoatRoughness:.05,iridescence:s.eyeGlow?0:.2,iridescenceIOR:1.5,emissive:s.eyeGlow?s.eyeC:'#000000',emissiveIntensity:s.eyeGlow?.3:0,envMapIntensity:s.eyeGlow?.45:1});
+    const mEye=new T.MeshPhysicalMaterial({color:s.eyeC,roughness:.14,clearcoat:1,clearcoatRoughness:.05,iridescence:s.eyeGlow?0:.2,iridescenceIOR:1.5,emissive:s.eyeGlow?s.eyeC:'#000000',emissiveIntensity:s.eyeGlow?.3:0,envMapIntensity:s.eyeGlow?.45:1});mEye.userData.eye=true;
     if(s.eyeN!==2){const N=s.eyeN,lat=N===1?0:1.08,ch=N===1?1:2*Math.sin(lat)*Math.sin(Math.PI/N),rb=Math.min(h*.5*ch*.48*(s.eye/.1),h*.5*ch*.62,h*.2),sz=[1,.6,.84,.54,.92,.6,.8];
       for(let i=0;i<N;i++){const a=Math.PI/2+i*6.2832/N,f=s.eyeVar?sz[Math.min(i,N-i)%sz.length]:1,e=new T.Mesh(new T.SphereGeometry(rb*f,24,16),mEye);
         e.position.set(Math.sin(lat)*Math.cos(a)*h*.5,-s.thH*.04+Math.sin(lat)*Math.sin(a)*h*.44,zH+Math.cos(lat)*h*.47);e.castShadow=true;g.add(e)}}
     const yG=-(Math.max(s.thH,s.abH)/2+s.legL*.15);
-    for(const sx of [1,-1]){
-      const G=new T.Group();G.scale.x=sx;g.add(G);
-      /* Yeux */
-      if(s.eyeN===2){const eye=new T.Mesh(new T.SphereGeometry(s.eye,28,20),mEye);eye.position.set(h*.4,-s.thH*.04+h*.14,zH+h*.14);eye.castShadow=true;G.add(eye)}
-      /* Antennes */
-      const b=V(h*.2,-s.thH*.04+h*.34,zH+h*.3),L=s.antL,at=(x,y,z)=>V(b.x+x*L,b.y+y*L,b.z+z*L),mA=mAnt;
+    /* Épines le long du dos */
+    if(s.spikes){const n=s.spikes,hs=.08+.13*Math.min(s.abH,s.abW),mS=s.clawC?mClaw:mDark;
+      for(let i=0;i<n;i++){const t=n===1?.5:i/(n-1),u=.72-1.44*t,tt=clamp((.35-u)/1.35,0,1),k=1-s.taper*tt*tt,y=yA+s.abH/2*(el?1.1:1)*k*Math.sqrt(Math.max(0,1-u*u)),ht=hs*(1-.35*Math.abs(u));
+        const c=new T.Mesh(new T.ConeGeometry(ht*.32,ht,8),mS);c.position.set(0,y+ht*.38,zA+u*s.abL/2);c.rotation.x=-.4;c.castShadow=true;g.add(c)}}
+    /* Antennes : une fonction pour toutes, avec des facteurs d'écartement */
+    const antenna=(G,b,kx,ky,kz)=>{const L=s.antL,at=(x,y,z)=>V(b.x+x*L*kx,b.y+y*L*ky,b.z+z*L*kz),mA=mAnt;
       if(s.ant==='elbowed'){const e=at(.42,.3,.14);seg(G,b,e,.02,.017,mA);tube(G,[e,at(.5,.32,.4),at(.52,.2,.82)],.016,.009,mA)}
       else if(s.ant==='short'){seg(G,b,at(.3,.5,.8),.02,.012,mA);seg(G,at(.3,.5,.8),at(.9,.9,1.6),.005,.002,mA,false)}
       else{const cu=tube(G,[b,at(.16,.44,.3),at(.4,.62,.72),at(.6,.5,1.06)],.017,s.ant==='clubbed'?.011:.006,mA);
         if(s.ant==='clubbed'){const c=new T.Mesh(new T.SphereGeometry(.034,12,10),mA);c.scale.set(1,1,1.7);c.position.copy(at(.6,.5,1.06));G.add(c)}
         if(s.ant==='feathery')for(let k=2;k<=13;k++){const t=k/13,p=cu.getPointAt(t),tg=cu.getTangentAt(t),sd=tg.clone().cross(Y).normalize(),l=L*.2*Math.sin(t*Math.PI*.9+.25);
-          seg(G,p,p.clone().addScaledVector(sd,l).addScaledVector(tg,l*.4),.005,.002,mA,false);seg(G,p,p.clone().addScaledVector(sd,-l).addScaledVector(tg,l*.4),.005,.002,mA,false)}}
+          seg(G,p,p.clone().addScaledVector(sd,l).addScaledVector(tg,l*.4),.005,.002,mA,false);seg(G,p,p.clone().addScaledVector(sd,-l).addScaledVector(tg,l*.4),.005,.002,mA,false)}}};
+    if(s.antN%2===1)antenna(g,V(0,-s.thH*.04+h*.42,zH+h*.26),0,1.15,1);
+    for(const sx of [1,-1]){
+      const G=new T.Group();G.scale.x=sx;g.add(G);
+      /* Yeux */
+      if(s.eyeN===2){const eye=new T.Mesh(new T.SphereGeometry(s.eye,28,20),mEye);eye.position.set(h*.4,-s.thH*.04+h*.14,zH+h*.14);eye.castShadow=true;G.add(eye)}
+      /* Antennes */
+      if(s.antN>=2)antenna(G,V(h*.2,-s.thH*.04+h*.34,zH+h*.3),1,1,1);
+      if(s.antN===4)antenna(G,V(h*.32,-s.thH*.04+h*.24,zH+h*.2),1.7,.7,.8);
+      if(s.horns===3)tube(G,[V(s.thW*.26,s.thH*.3,s.thL*.22),V(s.thW*.36,s.thH*.58,s.thL*.55),V(s.thW*.3,s.thH*.66,s.thL*.98)],h*.09,h*.022,mDark);
       /* Mandibules */
       if(s.mouth==='small'){const c=new T.Mesh(new T.ConeGeometry(h*.07,h*.34,8),mDark);c.position.set(h*.13,-s.thH*.04-h*.16,zH+h*.5);c.quaternion.setFromUnitVectors(Y,V(-.4,-.15,1).normalize());G.add(c)}
       if(s.mouth==='large'){const y0=-s.thH*.04;tube(G,[V(h*.2,y0-h*.05,zH+h*.3),V(h*.66,y0,zH+h*1),V(h*.64,y0+.04,zH+h*1.7),V(h*.2,y0+.05,zH+h*2.2)],h*.12,h*.03,mDark);
         const c=new T.Mesh(new T.ConeGeometry(h*.06,h*.3,8),mDark);c.position.set(h*.5,y0+.02,zH+h*1.35);c.rotation.z=Math.PI/2;G.add(c)}
       /* Pattes */
-      const r=.034*s.legT;
-      [.8,-.05,-.9].forEach((a,i)=>{
-        const hip=V(s.thW*.3,-s.thH*.32,zs[i]*s.thL);
+      const r=.034*s.legT,nL=s.legN;
+      for(let i=0;i<nL;i++){const u=nL===1?.5:i/(nL-1);let a=lerp(.8,-.9,u);
+        const z=nL<=3?lerp(zs[0],zs[2],u)*s.thL:lerp(zs[0]*s.thL,zA+s.abL*.22,u),onAb=z<-s.thL/2;
+        const hip=onAb?V(s.abW*.3,yA-s.abH*.26,z):V(s.thW*.3,-s.thH*.32,z);
         if(i===0&&s.raptor){const L=s.legL,p1=hip.clone().add(V(.1,-.02,.14)),p2=p1.clone().add(V(.06,L*.42,L*.3)),p3=p2.clone().add(V(-.02,-L*.36,L*.16));
           limb(G,hip,p1,r*1.3,r*1.3,0,1);limb(G,p1,p2,r*2.1,r*1.5,1,2);limb(G,p2,p3,r*1.1,r*.4,3,1);claws(G,p3,V(0,0,1),r*.6);
-          for(let k=1;k<6;k++){const q=p1.clone().lerp(p2,k/6),c=new T.Mesh(new T.ConeGeometry(r*.5,r*3.4,5),legM?legM[1]:mLeg);c.position.copy(q).add(V(0,-r*.6,r*2.2));c.rotation.x=1.9;G.add(c)}return}
-        const jump=i===2&&s.jump,L=s.legL*[.85,1,1.15][i]*(jump?1.5:1);if(jump)a=-1.2;
+          for(let k=1;k<6;k++){const q=p1.clone().lerp(p2,k/6),c=new T.Mesh(new T.ConeGeometry(r*.5,r*3.4,5),legM?legM[1]:mLeg);c.position.copy(q).add(V(0,-r*.6,r*2.2));c.rotation.x=1.9;G.add(c)}continue}
+        const jump=i===nL-1&&s.jump,L=s.legL*lerp(.85,1.15,u)*(jump?1.5:1);if(jump)a=-1.2;
         const d=V(Math.cos(a),0,Math.sin(a)),knee=hip.clone().addScaledVector(d,L*(jump?.34:.46));knee.y=hip.y+L*(jump?.78:.16);
         const foot=hip.clone().addScaledVector(d,L*(jump?.6:.84));foot.y=yG+r*.6;const toe=foot.clone().addScaledVector(d,L*.16);
         limb(G,hip,knee,r*(jump?2.8:1.3),r*(jump?1.1:1),0,2);limb(G,knee,foot,r*.9,r*.55,2,2);limb(G,foot,toe,r*.5,r*.32,4,1);claws(G,toe,d,r);
-      });
+      }
       /* Queue latérale */
       if(s.tail==='cerci')tube(G,[V(.03,yA,zT+.03),V(.08,yA+.03,zT-.16),V(.16,yA+.02,zT-.34)],.014,.004,mDark);
       if(s.tail==='pincers')tube(G,[V(.05,yA,zT+.04),V(.14,yA,zT-.12),V(.13,yA,zT-.3),V(.02,yA,zT-.4)],.03,.008,mDark);
@@ -2616,6 +2680,9 @@ function initThree(){
     const sp=bx.getBoundingSphere(new T.Sphere()),k=1.6/sp.radius;
     fit=[Math.max(1,r0/sp.radius*.8),Math.max(1,r1/sp.radius*.8)];
     g.scale.setScalar(k);g.position.set(-sp.center.x*k,-bx.min.y*k+.01,-sp.center.z*k);cy=(sp.center.y-bx.min.y)*k;
+    cur=s;U.uHue.value=U.uK.value=0;
+    if(s.shift!=='none'){U.uTo.value.set(s.shiftC);
+      root.traverse(o=>{if(!o.isMesh||!o.material||o.material.userData.eye)return;const w=!!(o.userData.wing||o.userData.ely);if(s.shiftOn==='wings'&&!w||s.shiftOn==='body'&&w)return;tint(o.material)})}
     scene.add(root);
   }
   function pose(t,k,flap,loop){
@@ -2628,6 +2695,8 @@ function initThree(){
       if(w.only)w.o.scale.setScalar(Math.max(.001,k));
     }
     if(glow)glow.intensity=1.1+.5*Math.sin(t*2.2);
+    if(cur&&cur.shift!=='none'){const f=loop?Math.max(1,Math.round(cur.shiftSp*loop))/loop:cur.shiftSp,ph=t*f*6.2832;   /* en vidéo, un nombre entier de cycles : la boucle est parfaite */
+      U.uHue.value=cur.shift==='rainbow'?ph:cur.shift==='pulse'?Math.sin(ph)*1.3:0;U.uK.value=cur.shift==='chameleon'?.5-.5*Math.cos(ph):0}
   }
   function place(aspect){
     cam.aspect=aspect;const d=1.36/Math.sin(cam.fov*Math.PI/360)*S.zoom*(S.flap&&S.openK>.5?Math.max(fit[0],fit[1]):lerp(fit[0],fit[1],S.openK))/Math.min(1,aspect*.92),p=clamp(S.ph,.12,1.52);
@@ -2677,28 +2746,95 @@ function show(s,keepCtl){
   if(three)three.build(s);
   drawTag();if(!keepCtl)drawCtl();
 }
-const CTL=[['name','text'],['order','sel'],['finish','sel'],['pattern','sel'],['wpattern','sel'],['body','col'],['body2','col'],['wingC','col'],['wing2','col'],['eyeC','col'],['legC','col'],
- ['abL','num'],['abW','num'],['legL','num'],['antL','num'],['span','num'],['eye','num'],['eyeN','int'],['fuzz','num']];
+const GROUPS=[
+ ['gShape',[['name','text'],['order','sel'],['finish','sel'],['head','num'],['thL','num'],['thW','num'],['abL','num'],['abW','num'],['abH','num'],['taper','num'],['waist','num'],['fuzz','num']]],
+ ['gHead',[['eyeN','int'],['eye','num'],['eyeVar','chk'],['eyeGlow','chk'],['antN','int'],['ant','sel'],['antL','num'],['mouth','sel'],['horns','int']]],
+ ['gLegs',[['legN','int'],['legL','num'],['legT','num'],['jump','chk'],['raptor','chk'],['legMulti','chk']]],
+ ['gWings',[['wings','sel'],['wshape','sel'],['pairs','int'],['span','num'],['wopa','num'],['wpattern','sel']]],
+ ['gCol',[['pattern','sel'],['body','col'],['body2','col'],['thC','col'],['headC','col'],['underC','col'],['eyeC','col'],['wingC','col'],['wing2','col'],['legC','col'],['legC2','col'],['clawC','col'],['antC','col']]],
+ ['gTime',[['shift','sel'],['shiftSp','num'],['shiftC','col'],['shiftOn','sel']]],
+ ['gExtra',[['spikes','int'],['tail','sel'],['glow','chk']]]];
+const REDRAW=new Set(['wings','antN','pattern','legMulti','shift']);
+const WSH={scaled:['rounded','pointed','tailed'],membranous:['bee','dragon']};
+const vis=(k,s)=>{const w=s.wings;
+  if(k==='wshape'||k==='span')return w==='scaled'||w==='membranous';
+  if(k==='pairs'||k==='wopa')return w==='membranous';
+  if(k==='wpattern')return w==='scaled'||w==='elytra';
+  if(k==='wingC'||k==='wing2')return w!=='none';
+  if(k==='ant'||k==='antL'||k==='antC')return s.antN>0;
+  if(k==='body2')return s.pattern!=='none';
+  if(k==='legC2')return s.legCols.length>1;
+  if(k==='shiftSp'||k==='shiftOn')return s.shift!=='none';
+  if(k==='shiftC')return s.shift==='chameleon';
+  return true};
+/* Les couleurs facultatives affichent la couleur réellement utilisée quand elles ne sont pas choisies */
+function getV(k){const s=S.spec;
+  switch(k){case 'thC':return s.thC||s.body;case 'headC':return s.headC||s.thC||s.body;case 'underC':return s.underC||s.body;
+    case 'clawC':return s.clawC||mix(s.legC,'#000000',.4);case 'antC':return s.antC||mix(s.headC||s.thC||s.body,'#000000',.45);
+    case 'legC2':return s.legCols[1]||mix(s.legC,'#ffffff',.6);case 'legMulti':return s.legCols.length>1}
+  return s[k]}
+function setV(k,v){const s=S.spec;
+  if(k==='legMulti'){s.legCols=v?[s.legC,mix(s.legC,'#ffffff',.75)]:[];return}
+  if(k==='legC2'){const c=s.legCols.length>1?s.legCols.slice():[s.legC,v];c[1]=v;s.legCols=c;return}
+  if(k==='legC'){s.legC=v;if(s.legCols.length)s.legCols[0]=v;return}
+  s[k]=typeof v==='boolean'?+v:v}
+const shown=(k,v)=>k==='legN'?v*2:v;
 let raf=0;
-function drawCtl(){
+function drawCtl(focus){
   const box=$('#ctl'),s=S.spec;box.textContent='';if(!s)return;
-  for(const [k,type] of CTL){
-    const l=document.createElement('label');l.textContent=TXT[lang].c[k];let el;
-    if(type==='sel'){el=document.createElement('select');const opts=k==='order'?LAB[lang]:TXT[lang].e[k];for(const v in opts){const o=document.createElement('option');o.value=v;o.textContent=opts[v];el.append(o)}el.value=s[k]}
-    else{el=document.createElement('input');el.type=type==='col'?'color':type==='text'?'text':'range';
-      if(type==='num'||type==='int'){el.min=NUM[k][0];el.max=NUM[k][1];el.step=type==='int'?1:.01}
-      if(type==='text'){el.maxLength=48;el.placeholder=olab(s.order);el.autocomplete='off'}
-      el.value=s[k]}
-    el.id='c_'+k;
-    el.addEventListener('input',()=>{
-      if(k==='name'){S.spec.name=el.value.replace(/\s+/g,' ').trim();drawTag();keep();return}
-      if(k==='order'){const o=S.spec;S.spec=clean({order:el.value,mm:o.mm,name:o.name,seed:o.seed},o.src);commit(false);return}
-      S.spec[k]=type==='num'||type==='int'?Number(el.value):el.value;if(k==='legC')S.spec.legCols=[];
-      cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>commit(true));
-    });
-    l.append(el);box.append(l);
+  for(const [gk,items] of GROUPS){
+    const d=document.createElement('details'),sm=document.createElement('summary'),grid=document.createElement('div');
+    d.className='grp';d.open=S.og.has(gk);d.addEventListener('toggle',()=>{d.open?S.og.add(gk):S.og.delete(gk)});
+    sm.textContent=tr(gk);grid.className='ctl';d.append(sm,grid);
+    for(const [k,type] of items){
+      if(!vis(k,s))continue;
+      const l=document.createElement('label'),cap=document.createElement('span');cap.textContent=TXT[lang].c[k];l.append(cap);let el,out=null;
+      if(type==='sel'){el=document.createElement('select');
+        const opts=k==='order'?LAB[lang]:TXT[lang].e[k],keys=k==='wshape'?WSH[s.wings]:Object.keys(opts);
+        for(const v of keys){const o=document.createElement('option');o.value=v;o.textContent=opts[v];el.append(o)}el.value=s[k]}
+      else if(type==='chk'){l.className='ck';el=document.createElement('input');el.type='checkbox';el.checked=!!getV(k)}
+      else{el=document.createElement('input');el.type=type==='col'?'color':type==='text'?'text':'range';
+        if(type==='num'||type==='int'){el.min=NUM[k][0];el.max=NUM[k][1];el.step=type==='int'?1:.01}
+        if(type==='text'){el.maxLength=48;el.placeholder=olab(s.order);el.autocomplete='off'}
+        el.value=getV(k);
+        if(type==='int'){out=document.createElement('b');out.className='v';out.textContent=shown(k,s[k]);cap.append(out)}}
+      el.id='c_'+k;
+      el.addEventListener(type==='sel'||type==='chk'?'change':'input',()=>{
+        const v=type==='chk'?el.checked:type==='num'||type==='int'?Number(el.value):el.value;
+        if(out)out.textContent=shown(k,v);
+        if(k==='name'){S.spec.name=v.replace(/\s+/g,' ').trim();drawTag();keep();return}
+        if(k==='order'){const o=S.spec;S.spec=clean({order:v,mm:o.mm,name:o.name,seed:o.seed},o.src);commit(false);return}
+        setV(k,v);
+        if(type==='sel'||type==='chk'){S.spec=clean(S.spec,S.spec.src);commit(true);if(REDRAW.has(k))drawCtl(k);return}
+        cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>commit(true));
+      });
+      if(type==='int'&&REDRAW.has(k))el.addEventListener('change',()=>drawCtl(k));
+      if(type==='chk')l.prepend(el);else l.append(el);
+      grid.append(l);
+    }
+    box.append(d);
   }
+  const f=focus&&document.getElementById('c_'+focus);if(f)f.focus();
 }
+/* Mutation au hasard : garde le type et le nom, change tout le reste */
+const hsl=(h,sa,l)=>{const c=(1-Math.abs(2*l-1))*sa,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2,v=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];
+  return'#'+v.map(q=>Math.round((q+m)*255).toString(16).padStart(2,'0')).join('')};
+function mutate(){
+  if(!S.spec)return;
+  const R=Math.random,pick=a=>a[Math.floor(R()*a.length)],o=Object.assign({},S.spec),h0=R()*360,col=(dh,l)=>hsl((h0+dh+720)%360,.55+R()*.4,l),dark=R()<.3,opt=(p,c)=>R()<p?'':c;
+  Object.assign(o,{body:dark?col(0,.12):col(0,.45),body2:col(180,dark?.6:.15),wingC:col(pick([0,30,150,200]),.5),wing2:col(pick([180,200,0]),.15),eyeC:col(pick([60,120,180,0]),.5),legC:col(pick([0,180]),.2),
+    thC:opt(.5,col(pick([0,40,320]),.35)),headC:opt(.6,col(pick([0,180]),.25)),clawC:opt(.6,col(pick([0,60]),.85)),antC:opt(.6,col(pick([0,180,90]),.4)),underC:opt(.7,col(pick([0,180]),.3)),
+    legCols:R()<.35?Array.from({length:2+Math.floor(R()*3)},(_,i)=>col(i*pick([60,90,120]),.5)):[],
+    finish:pick(['matte','glossy','metallic','iridescent']),pattern:pick(['none','none','stripes','bands','spots']),wpattern:pick(['none','veins','eyespots','bands','spots','stripes']),
+    eyeN:pick([2,2,2,1,3,4,6,8]),eyeVar:+(R()<.3),eyeGlow:+(R()<.2),legN:pick([3,3,3,2,4,5,6]),antN:pick([2,2,2,0,1,3,4]),ant:pick(['filiform','clubbed','feathery','elbowed','short']),
+    horns:pick([0,0,0,1,2,3]),spikes:pick([0,0,0,3,5,8]),tail:pick(['none','none','stinger','cerci','pincers','filaments']),mouth:pick(['small','small','large','none','proboscis','needle']),
+    wings:pick(['elytra','membranous','scaled','none']),fuzz:pick([0,0,0,.5,1]),glow:+(R()<.15),jump:+(R()<.2),raptor:+(R()<.15),pairs:R()<.5?1:2,
+    shift:pick(['none','none','none','rainbow','pulse','chameleon']),shiftC:col(pick([90,180,270]),.5),shiftSp:.1+R()*.4,shiftOn:pick(['all','all','body','wings']),taper:R()*.7,waist:R()<.2?R():0,seed:Math.floor(R()*4294967296)});
+  for(const k of ['head','thL','thW','abL','abW','abH','legL','antL','span','eye'])o[k]*=.75+R()*.5;
+  o.wshape=pick(WSH[o.wings]||['bee']);
+  S.spec=clean(o,S.spec.src);commit(false);
+}
+$('#bMut').addEventListener('click',mutate);
 /* Garde le spécimen affiché dans la collection, puis enregistre */
 function keep(){
   if(S.cur<0){S.list.push({spec:S.spec,text:$('#txt').value});S.cur=S.list.length-1}
