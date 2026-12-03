@@ -51,6 +51,10 @@ p{margin:0}
 .fig canvas:active{cursor:grabbing}
 .hint{position:absolute;right:12px;bottom:10px;font-size:13px;color:#fff;opacity:.6;pointer-events:none;text-shadow:0 1px 3px #0008}
 .fig.light .hint{color:#1b2b2b;text-shadow:none}
+.scn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.scn label{display:grid;gap:4px;font-size:14px;color:var(--mut);font-weight:400}
+.scn select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 10px;font-size:16px;color:var(--ink);width:100%}
+@media(max-width:600px){.scn{grid-template-columns:minmax(0,1fr)}}
 #err{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
 button,select,textarea,input{font:inherit;color:inherit}
@@ -157,12 +161,17 @@ footer{padding:8px max(4vw,16px) 36px;color:var(--mut);font-size:14px;max-width:
       <button class="tg" id="tFlap" type="button" aria-pressed="false" data-t="flap"></button>
       <button class="tg" id="tSpin" type="button" aria-pressed="true" data-t="spin"></button>
       <button class="tg" id="bView" type="button" data-t="view"></button>
-      <span class="sw" role="group" data-ta="bg"><span data-t="bg"></span>
+      <span class="sw" id="swRow" role="group" data-ta="bg"><span data-t="bg"></span>
         <button type="button" data-bg="vitrine" data-tt="bgV" data-ta="bgV" style="background:radial-gradient(#3b7f7a,#0a2224)"></button>
         <button type="button" data-bg="planche" data-tt="bgP" data-ta="bgP" style="background:radial-gradient(#fffaf0,#d9cfb8)"></button>
         <button type="button" data-bg="nuit" data-tt="bgN" data-ta="bgN" style="background:radial-gradient(#34343f,#050508)"></button>
         <button type="button" data-bg="alpha" data-tt="bgA" data-ta="bgA" style="background:repeating-conic-gradient(#cfd8d6 0 25%,#fff 0 50%) 0 0/14px 14px"></button>
       </span>
+    </div>
+    <div class="scn">
+      <label><span data-t="hab"></span><select id="hab"></select></label>
+      <label><span data-t="sup"></span><select id="sup"></select></label>
+      <label><span data-t="tod"></span><select id="tod"></select></label>
     </div>
   </section>
 
@@ -2139,6 +2148,7 @@ const TXT={fr:{
  sSaved:"Fichier {f} enregistré.",sDeclined:"Téléchargement annulé.",sRate:"Une demande de téléchargement est déjà ouverte. Réessaie dans un instant.",
  sHost:"Cette application ne peut pas enregistrer de fichiers. Ouvre la page dans un navigateur.",sUnavail:"Le téléchargement n'est pas disponible dans cette vue.",sSent:"Fichier {f} envoyé dans tes téléchargements.",
  tType:"Type",tFinish:"Fini",tSize:"Taille",tNoSize:"non précisée",tAnalysis:"Analyse",tKw:"mots-clés",tBy:"Récolté par",rm:"Retirer {n}",
+ hab:"Milieu de vie",sup:"Position",tod:"Moment",tHab:"Milieu",tTod:"Moment",
  mut:"Mutation au hasard",ctlHint:"Change tout ce que tu veux. Pour repartir de ta description, clique sur Générer le spécimen.",
  gShape:"Forme du corps",gHead:"Tête",gLegs:"Pattes",gWings:"Ailes",gCol:"Couleurs et motifs",gTime:"Couleur qui change avec le temps",gExtra:"Détails",
  c:{name:"Nom du spécimen",order:"Type",finish:"Fini",pattern:"Motif du corps",wpattern:"Motif des ailes",body:"Couleur du corps",body2:"Couleur du motif",wingC:"Couleur des ailes",wing2:"Ailes, seconde couleur",eyeC:"Yeux",legC:"Pattes",abL:"Longueur de l'abdomen",abW:"Largeur de l'abdomen",legL:"Longueur des pattes",antL:"Longueur des antennes",span:"Envergure",eye:"Taille des yeux",eyeN:"Nombre d'yeux",fuzz:"Pilosité",head:"Taille de la tête",thL:"Longueur du thorax",thW:"Largeur du thorax",abH:"Hauteur de l'abdomen",taper:"Abdomen effilé",waist:"Taille de guêpe",eyeVar:"Yeux de tailles variées",eyeGlow:"Yeux lumineux",antN:"Nombre d'antennes",ant:"Forme des antennes",mouth:"Pièces buccales",horns:"Nombre de cornes",legN:"Nombre de pattes",legT:"Épaisseur des pattes",jump:"Pattes arrière sauteuses",raptor:"Pattes avant ravisseuses",legMulti:"Pattes à bandes de couleur",legC2:"Pattes, seconde couleur",wings:"Type d'ailes",wshape:"Forme des ailes",pairs:"Paires d'ailes",wopa:"Opacité des ailes",thC:"Thorax",headC:"Tête",underC:"Dessous du corps",clawC:"Griffes et épines",antC:"Antennes",spikes:"Épines sur le dos",tail:"Bout de l'abdomen",glow:"Abdomen lumineux",shift:"Effet",shiftSp:"Vitesse",shiftC:"Couleur visée",shiftOn:"Parties touchées"},
@@ -2147,7 +2157,9 @@ const TXT={fr:{
     wings:{none:"Aucune",elytra:"Élytres (étuis rigides)",membranous:"Transparentes",scaled:"À écailles (papillon)"},wshape:{rounded:"Arrondies",pointed:"Pointues",tailed:"À queue",bee:"Courtes",dragon:"Longues et fines"},
     ant:{filiform:"Fines",clubbed:"En massue",feathery:"Plumeuses",elbowed:"Coudées",short:"Courtes"},mouth:{none:"Aucune",small:"Petites mandibules",large:"Grandes mandibules",proboscis:"Trompe enroulée",needle:"Rostre piqueur"},
     tail:{none:"Rien",stinger:"Dard",cerci:"Cerques",pincers:"Pinces",filaments:"Trois filaments"},
-    shift:{none:"Aucun",rainbow:"Arc-en-ciel",pulse:"Va-et-vient de teinte",chameleon:"Caméléon (vers une autre couleur)"},shiftOn:{all:"Tout l'insecte",body:"Corps et pattes",wings:"Ailes seulement"}}
+    shift:{none:"Aucun",rainbow:"Arc-en-ciel",pulse:"Va-et-vient de teinte",chameleon:"Caméléon (vers une autre couleur)"},shiftOn:{all:"Tout l'insecte",body:"Corps et pattes",wings:"Ailes seulement"},
+    hab:{studio:"Vitrine de musée",savanna:"Savane",rainforest:"Forêt tropicale",boreal:"Forêt boréale",deciduous:"Forêt de feuillus",prairie:"Prairie fleurie",desert:"Désert",wetland:"Étang et rivière",tundra:"Toundra"},
+    sup:{ground:"Au sol",leaf:"Sur une feuille",flower:"Sur une fleur",branch:"Sur une branche",rock:"Sur une roche",water:"Sur l'eau",air:"En vol"},tod:{day:"Jour",dusk:"Coucher de soleil",night:"Nuit"}}
 },en:{
  tagline:"Describe an insect in English or French. It takes shape in three dimensions, ready to export as an image or a video.",
  cvAria:"Three-dimensional specimen. Drag to rotate it.",hint:"Drag to rotate, scroll or pinch to zoom",
@@ -2176,6 +2188,7 @@ const TXT={fr:{
  sSaved:"File {f} saved.",sDeclined:"Download cancelled.",sRate:"A download request is already open. Try again in a moment.",
  sHost:"This app cannot save files. Open the page in a browser.",sUnavail:"Downloads are not available in this view.",sSent:"File {f} sent to your downloads.",
  tType:"Type",tFinish:"Finish",tSize:"Size",tNoSize:"not specified",tAnalysis:"Analysis",tKw:"keywords",tBy:"Collected by",rm:"Remove {n}",
+ hab:"Habitat",sup:"Position",tod:"Time of day",tHab:"Habitat",tTod:"Time",
  mut:"Random mutation",ctlHint:"Change anything you like. To start again from your description, click Generate specimen.",
  gShape:"Body shape",gHead:"Head",gLegs:"Legs",gWings:"Wings",gCol:"Colours and patterns",gTime:"Colour that changes over time",gExtra:"Details",
  c:{name:"Specimen name",order:"Type",finish:"Finish",pattern:"Body pattern",wpattern:"Wing pattern",body:"Body colour",body2:"Pattern colour",wingC:"Wing colour",wing2:"Wings, second colour",eyeC:"Eyes",legC:"Legs",abL:"Abdomen length",abW:"Abdomen width",legL:"Leg length",antL:"Antenna length",span:"Wingspan",eye:"Eye size",eyeN:"Number of eyes",fuzz:"Fuzz",head:"Head size",thL:"Thorax length",thW:"Thorax width",abH:"Abdomen height",taper:"Tapered abdomen",waist:"Wasp waist",eyeVar:"Eyes of different sizes",eyeGlow:"Glowing eyes",antN:"Number of antennae",ant:"Antenna shape",mouth:"Mouthparts",horns:"Number of horns",legN:"Number of legs",legT:"Leg thickness",jump:"Jumping hind legs",raptor:"Grasping front legs",legMulti:"Colour-banded legs",legC2:"Legs, second colour",wings:"Wing type",wshape:"Wing shape",pairs:"Pairs of wings",wopa:"Wing opacity",thC:"Thorax",headC:"Head",underC:"Underside",clawC:"Claws and spikes",antC:"Antennae",spikes:"Spikes on the back",tail:"Tip of the abdomen",glow:"Glowing abdomen",shift:"Effect",shiftSp:"Speed",shiftC:"Target colour",shiftOn:"Parts affected"},
@@ -2184,7 +2197,9 @@ const TXT={fr:{
     wings:{none:"None",elytra:"Wing covers (elytra)",membranous:"Transparent",scaled:"Scaled (butterfly)"},wshape:{rounded:"Rounded",pointed:"Pointed",tailed:"With tails",bee:"Short",dragon:"Long and narrow"},
     ant:{filiform:"Thin",clubbed:"Clubbed",feathery:"Feathery",elbowed:"Elbowed",short:"Short"},mouth:{none:"None",small:"Small mandibles",large:"Large mandibles",proboscis:"Coiled proboscis",needle:"Piercing beak"},
     tail:{none:"Nothing",stinger:"Stinger",cerci:"Cerci",pincers:"Pincers",filaments:"Three filaments"},
-    shift:{none:"None",rainbow:"Rainbow",pulse:"Hue swing",chameleon:"Chameleon (towards another colour)"},shiftOn:{all:"Whole insect",body:"Body and legs",wings:"Wings only"}}
+    shift:{none:"None",rainbow:"Rainbow",pulse:"Hue swing",chameleon:"Chameleon (towards another colour)"},shiftOn:{all:"Whole insect",body:"Body and legs",wings:"Wings only"},
+    hab:{studio:"Museum display case",savanna:"Savanna",rainforest:"Tropical rainforest",boreal:"Boreal forest",deciduous:"Deciduous forest",prairie:"Flowery meadow",desert:"Desert",wetland:"Pond and river",tundra:"Tundra"},
+    sup:{ground:"On the ground",leaf:"On a leaf",flower:"On a flower",branch:"On a branch",rock:"On a rock",water:"On the water",air:"In flight"},tod:{day:"Day",dusk:"Sunset",night:"Night"}}
 }};
 let lang=store.get('insectarium.lang');
 if(lang!=='fr'&&lang!=='en')lang=String(navigator.language||'fr').toLowerCase().startsWith('en')?'en':'fr';
@@ -2207,7 +2222,7 @@ const BASE={order:'beetle',name:'',mm:0,head:.3,thL:.5,thW:.5,thH:.4,abL:1,abW:.
   body:'#2b2b2b',body2:'#111111',thC:'',headC:'',pattern:'none',finish:'glossy',eye:.1,eyeC:'#0a0a0a',
   ant:'filiform',antL:.6,legL:.8,legT:1,legC:'#1a1a1a',jump:0,raptor:0,
   wings:'elytra',pairs:2,span:1.2,wshape:'bee',wingC:'#ffffff',wing2:'#2a2018',wpattern:'none',wopa:.3,
-  mouth:'small',tail:'none',fuzz:0,glow:0,eyeN:2,eyeVar:0,eyeGlow:0,clawC:'',antC:'',underC:'',legCols:[],legN:3,antN:2,horns:0,spikes:0,shift:'none',shiftSp:.25,shiftC:'#3a7bd5',shiftOn:'all'};
+  mouth:'small',tail:'none',fuzz:0,glow:0,eyeN:2,eyeVar:0,eyeGlow:0,clawC:'',antC:'',underC:'',legCols:[],legN:3,antN:2,horns:0,spikes:0,shift:'none',shiftSp:.25,shiftC:'#3a7bd5',shiftOn:'all',hab:'studio',sup:'ground',tod:'day'};
 const P={
  beetle:{head:.26,thL:.42,thW:.62,thH:.42,abL:1,abW:.74,abH:.56,taper:.25,body:'#0f6b4f',wingC:'#0f6b4f',wing2:'#083a2b',finish:'metallic',ant:'clubbed',antL:.35,legL:.75,legT:1.2},
  ladybug:{head:.2,thL:.3,thW:.6,thH:.4,abL:.8,abW:.86,abH:.7,taper:.05,body:'#141414',thC:'#141414',headC:'#141414',wingC:'#d81e1e',wing2:'#0c0c0c',wpattern:'spots',ant:'clubbed',antL:.22,legL:.55},
@@ -2243,7 +2258,9 @@ const LAB={fr:{},en:{}};ORD.forEach(o=>{LAB.fr[o[0]]=o[1];LAB.en[o[0]]=o[2]});
 const olab=o=>LAB[lang][o]||LAB.fr[o], nm=s=>s.name||olab(s.order);
 const ENUM={finish:{matte:1,glossy:1,metallic:1,iridescent:1},pattern:{none:1,stripes:1,bands:1,spots:1},wpattern:{none:1,veins:1,eyespots:1,bands:1,spots:1,stripes:1},
  ant:{filiform:1,clubbed:1,feathery:1,elbowed:1,short:1},wings:{none:1,elytra:1,membranous:1,scaled:1},wshape:{rounded:1,pointed:1,tailed:1,dragon:1,bee:1},
- mouth:{none:1,small:1,large:1,proboscis:1,needle:1},tail:{none:1,stinger:1,cerci:1,pincers:1,filaments:1},shift:{none:1,rainbow:1,pulse:1,chameleon:1},shiftOn:{all:1,body:1,wings:1}};
+ mouth:{none:1,small:1,large:1,proboscis:1,needle:1},tail:{none:1,stinger:1,cerci:1,pincers:1,filaments:1},shift:{none:1,rainbow:1,pulse:1,chameleon:1},shiftOn:{all:1,body:1,wings:1},
+ hab:{studio:1,savanna:1,rainforest:1,boreal:1,deciduous:1,prairie:1,desert:1,wetland:1,tundra:1},sup:{ground:1,leaf:1,flower:1,branch:1,rock:1,water:1,air:1},tod:{day:1,dusk:1,night:1}};
+const HABSUP={savanna:'ground',rainforest:'leaf',boreal:'branch',deciduous:'leaf',prairie:'flower',desert:'rock',wetland:'water',tundra:'rock'};
 const NUM={mm:[0,300],head:[.14,.45],thL:[.25,1.4],thW:[.08,.8],thH:[.08,.65],abL:[.4,2.4],abW:[.08,1],abH:[.08,.8],taper:[0,.8],waist:[0,1],eye:[.04,.24],
  antL:[.05,1.4],legL:[.3,1.8],legT:[.35,1.6],jump:[0,1],raptor:[0,1],pairs:[1,2],span:[.5,2.6],wopa:[.1,.9],fuzz:[0,1],glow:[0,1],eyeN:[1,12],eyeVar:[0,1],eyeGlow:[0,1],legN:[1,6],antN:[0,4],horns:[0,3],spikes:[0,12],shiftSp:[.05,1.5]};
 const COLK=['body','body2','thC','headC','eyeC','legC','wingC','wing2','clawC','antC','underC','shiftC'], OPTC=['thC','headC','clawC','antC','underC'];
@@ -2396,6 +2413,19 @@ function parseLocal(text){
   if(sc&&/queue|tailed|swallowtail|machaon/.test(t))s.wshape='tailed';
   if(/lumineu|lumiere|glow|bioluminesc/.test(t)&&!s.eyeGlow)s.glow=1;
   const mm=t.match(/(\d+(?:[.,]\d+)?)\s*(mm|cm|millim|centim)/);if(mm)s.mm=parseFloat(mm[1].replace(',','.'))*(mm[2][0]==='c'?10:1);
+  /* Milieu de vie, support et moment de la journée */
+  {const HW=[['rainforest',/foret tropicale|jungle|rainforest|tropical forest|amazon/],['boreal',/boreal|taiga|coniferes|conifer|epinette|sapin|pine forest|spruce/],
+     ['wetland',/etang|marais|\bmares?\b|riviere|ruisseau|cours d.eau|\blacs?\b|\bponds?\b|\brivers?\b|\bstreams?\b|\blakes?\b|swamp|marsh|wetland/],['savanna',/savane|savanna/],
+     ['desert',/desert|\bdunes?\b|\barid/],['tundra',/toundra|tundra|arctique|arctic|grand nord/],['prairie',/prairie|meadow|grassland|\bchamps?\b|\bfields?\b|\bpre\b|pre fleuri/],
+     ['deciduous',/feuillus|erabliere|deciduous|maple|foret temperee|temperate forest|\bforets?\b|\bforests?\b|\bwoods?\b|\bbois\b/]];
+   const SW=[['water',/sur l.eau|surface de l.eau|marche sur l.eau|on the water|on water|surface of (the )?water|water surface/],['air',/en vol\b|\bvole\b|\bvolant|\bflying|in flight|in the air|dans les airs/],
+     ['leaf',/sur une feuille|sur les feuilles|on a leaf|on leaves|feuillage|foliage/],['flower',/sur une fleur|sur les fleurs|on a flower|on flowers|butine|pollinis|nectar/],
+     ['branch',/branche|brindille|\btronc|ecorce|\bbranch|\btwig|\btrunk|\bbark\b|bois mort|dead wood|\blogs?\b|buche/],['rock',/\broches?\b|rocher|\bpierres?\b|caillou|\brocks?\b|\bstones?\b|pebble/],
+     ['ground',/au sol|sur le sol|on the ground|underground|sous terre|terrier|burrow/]];
+   const h=HW.find(q=>q[1].test(t)),u=SW.find(q=>q[1].test(t));
+   if(h){s.hab=h[0];s.sup=HABSUP[h[0]]}if(u)s.sup=u[0];
+   const tn=t.replace(/papillons? de nuit/g,'');
+   if(/\bnuit\b|\bnight|nocturn|clair de lune|moonlight/.test(tn))s.tod='night';else if(/crepuscul|coucher de soleil|coucher du soleil|\baube\b|lever du soleil|\bdusk\b|sunset|sunrise|\bdawn\b|twilight/.test(tn))s.tod='dusk'}
   /* « The Neon-Crown Scarab is… », « Le scarabée doré est… » : le nom donné au début du texte */
   const nmm=text.trim().match(/^(?:the|le|la|les)\s+([^.,;:!?\n]{3,40}?)\s+(?:is|are|est|sont)\s/i);
   if(nmm){const n=nmm[1].trim(),nn=norm(n);
@@ -2416,7 +2446,8 @@ Champs :
 - Proportions (unités relatives, abdomen moyen = 1) : head 0.14 à 0.45, thL 0.25 à 1.4, thW 0.08 à 0.8, thH 0.08 à 0.65, abL 0.4 à 2.4, abW 0.08 à 1, abH 0.08 à 0.8, taper 0 à 0.8 (abdomen effilé), waist 0 à 1 (taille de guêpe), eye 0.04 à 0.24.
 - ant : filiform, clubbed, feathery, elbowed, short. antL 0.05 à 1.4. legL 0.3 à 1.8. legT (épaisseur) 0.35 à 1.6. jump : 1 si pattes sauteuses. raptor : 1 si pattes ravisseuses.
 - mouth : none, small, large (grandes mandibules), proboscis, needle. horns : nombre de cornes de 0 à 3. spikes : nombre d'épines sur le dos de 0 à 12. legN : nombre de PAIRES de pattes de 1 à 6 (3 pour un insecte normal). antN : nombre d'antennes de 0 à 4.
-- Couleur qui change avec le temps : shift (none, rainbow, pulse, chameleon), shiftSp (vitesse, tours par seconde, 0.05 à 1.5), shiftC ("#rrggbb", couleur visée en mode chameleon), shiftOn (all, body, wings). tail : none, stinger, cerci, pincers, filaments. glow : 1 si l'abdomen est lumineux.
+- Couleur qui change avec le temps : shift (none, rainbow, pulse, chameleon), shiftSp (vitesse, tours par seconde, 0.05 à 1.5), shiftC ("#rrggbb", couleur visée en mode chameleon), shiftOn (all, body, wings).
+- Milieu de vie si le texte en parle : hab (studio, savanna, rainforest, boreal, deciduous, prairie, desert, wetland, tundra; studio par défaut), sup, ce sur quoi l'insecte se tient (ground, leaf, flower, branch, rock, water, air pour en vol), tod (day, dusk, night). tail : none, stinger, cerci, pincers, filaments. glow : 1 si l'abdomen est lumineux.
 - eyeN : nombre d'yeux de 1 à 12 (2 par défaut; au-delà, ils forment une couronne autour de la tête). eyeVar : 1 si les yeux sont de tailles variées. eyeGlow : 1 si les yeux sont fluo ou lumineux.
 - legCols : tableau de 2 à 6 couleurs "#rrggbb" si les pattes sont multicolores (une couleur par segment, de la hanche vers la griffe). clawC (griffes), antC (antennes), underC (dessous du corps) : couleurs facultatives.
 N'indique que les champs utiles : les autres prennent les valeurs typiques du plan de corps choisi.
@@ -2447,7 +2478,7 @@ function initThree(){
    x.filter='blur(14px)';x.fillStyle='#fff';x.fillRect(120,40,230,150);x.fillRect(610,30,130,170);x.fillStyle='#ffe9c9';x.fillRect(830,150,150,60);x.fillStyle='#cfe6ff';x.fillRect(400,200,90,50);
    const tx=new T.CanvasTexture(c);tx.mapping=T.EquirectangularReflectionMapping;tx.encoding=T.sRGBEncoding;
    const pm=new T.PMREMGenerator(R);scene.environment=pm.fromEquirectangular(tx).texture;tx.dispose();pm.dispose()}
-  scene.add(new T.HemisphereLight(0xffffff,0x2a3a3a,.35));
+  const hemi=new T.HemisphereLight(0xffffff,0x2a3a3a,.35);scene.add(hemi);
   const key=new T.DirectionalLight(0xfff1dc,1.5);key.position.set(3.2,6.5,3.6);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
   Object.assign(key.shadow.camera,{left:-4.6,right:4.6,top:4.6,bottom:-4.6,near:.5,far:24});key.shadow.bias=-.0004;key.shadow.normalBias=.02;key.shadow.radius=5;scene.add(key);
   const rim=new T.DirectionalLight(0xbfe0ff,.8);rim.position.set(-3,2.5,-4.5);scene.add(rim);
@@ -2695,6 +2726,7 @@ function initThree(){
       if(w.only)w.o.scale.setScalar(Math.max(.001,k));
     }
     if(glow)glow.intensity=1.1+.5*Math.sin(t*2.2);
+    sceneAnim(t);
     if(cur&&cur.shift!=='none'){const f=loop?Math.max(1,Math.round(cur.shiftSp*loop))/loop:cur.shiftSp,ph=t*f*6.2832;   /* en vidéo, un nombre entier de cycles : la boucle est parfaite */
       U.uHue.value=cur.shift==='rainbow'?ph:cur.shift==='pulse'?Math.sin(ph)*1.3:0;U.uK.value=cur.shift==='chameleon'?.5-.5*Math.cos(ph):0}
   }
@@ -2702,7 +2734,6 @@ function initThree(){
     cam.aspect=aspect;const d=1.36/Math.sin(cam.fov*Math.PI/360)*S.zoom*(S.flap&&S.openK>.5?Math.max(fit[0],fit[1]):lerp(fit[0],fit[1],S.openK))/Math.min(1,aspect*.92),p=clamp(S.ph,.12,1.52);
     cam.position.set(d*Math.sin(p)*Math.sin(S.th),cy+d*Math.cos(p),d*Math.sin(p)*Math.cos(S.th));cam.lookAt(0,cy,0);cam.updateProjectionMatrix();
   }
-  function setBg(name){scene.background=bgTex[name]||null;fig.classList.toggle('alpha',name==='alpha');fig.classList.toggle('light',name==='planche')}
   let busy=false;
   function resize(){const w=fig.clientWidth,h=fig.clientHeight;if(!w||!h||busy)return;R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setSize(w,h,false);place(w/h)}
   const ro=new ResizeObserver(resize);ro.observe(fig);
@@ -2724,7 +2755,206 @@ function initThree(){
   async function offscreen(w,h,fn){busy=true;const bg=scene.background;
     try{R.setPixelRatio(1);R.setSize(w,h,false);return await fn((t,th,loop)=>{if(th!=null)S.th=th;pose(t==null?time:t,S.openK,S.flap,loop);place(w/h);R.render(scene,cam)})}
     finally{scene.background=bg;busy=false;prev=performance.now();resize()}}
-  return{build,setBg,offscreen,cv,scene,bgTex,resize};
+  /* ---------- Milieux de vie : décor panoramique peint, sol, végétation et support sous l'insecte ---------- */
+  const HAB={
+   studio:{leaf:'#4f8f3a',petal:'#e8669a',disk:'#f2b81e',bark:'#6a4a30',rock:'#8a8a86',water:'#2c5a63'},
+   savanna:{sky:['#6fa6d8','#f1e0b2'],far:'#b9a06a',mid:'#8c7a3e',fog:'#e6d6aa',gc:'#a8894a',ground:'dry',light:'#fff0d0',leaf:'#7a8f3a',petal:'#f2a23a',disk:'#7a3a12',bark:'#7a6a50',rock:'#9a7a5a'},
+   rainforest:{sky:['#8fbfa8','#d6e8d0'],far:'#5f8f6c',mid:'#2b6440',fog:'#a7c7ae',gc:'#2f2418',ground:'litter',light:'#fff6dc',leaf:'#2f7d3a',petal:'#ff5a3a',disk:'#ffd21e',bark:'#4a3a28',rock:'#5f645a'},
+   boreal:{sky:['#86a9cb','#dde7ee'],far:'#5f7a7f',mid:'#24443a',fog:'#c4d3d8',gc:'#33502c',ground:'moss',light:'#fff6ea',leaf:'#557a3a',petal:'#f0eef6',disk:'#f2c81e',bark:'#4f4034',rock:'#7d817c'},
+   deciduous:{sky:['#86b6e6','#e4eff2'],far:'#78a078',mid:'#3f7a3a',fog:'#cde0d0',gc:'#4a3320',ground:'litter2',light:'#fff3dc',leaf:'#4c8f3a',petal:'#f4f2f8',disk:'#e8c21e',bark:'#ebe7de',birch:1,rock:'#8a8a82'},
+   prairie:{sky:['#64a2e6','#dbebf7'],far:'#8fbf6a',mid:'#5f9e3e',fog:'#d0e6d6',gc:'#4a7f32',ground:'grass',light:'#fff5de',leaf:'#5b9a3c',petal:'#e8669a',disk:'#f2b81e',bark:'#6a4a30',rock:'#8f8f86'},
+   desert:{sky:['#74aadb','#f5e2bf'],far:'#e0b27a',mid:'#cf945a',fog:'#efd6ad',gc:'#dcb57c',ground:'sand',light:'#fff0cc',leaf:'#6f8f56',petal:'#f06a9a',disk:'#f2d21e',bark:'#9a8a70',rock:'#c29466'},
+   wetland:{sky:['#86b4d8','#e1ede8'],far:'#7c9f86',mid:'#3f6f4c',fog:'#cadedb',gc:'#3a5a50',ground:'water',light:'#fff6e4',leaf:'#3f8a3a',petal:'#f7eef4',disk:'#f5d33a',bark:'#5a4a38',rock:'#6f736c',water:'#2a5560'},
+   tundra:{sky:['#94b0cc','#e7edf1'],far:'#9fadba',mid:'#7d8a76',fog:'#dde4e9',gc:'#7d8270',ground:'lichen',light:'#fff7ee',leaf:'#6f7f45',petal:'#f5d33a',disk:'#e0a21e',bark:'#8a7a66',rock:'#8d8f8a'}};
+  const hemiL=hemi;
+  let sceneKey='',envG=null,habEnv=null,water=null,rings=[],air=false,bgName='vitrine',curHab='studio';
+  const studioEnv=scene.environment;
+  const wrap=(W,H,x,y,r,fn)=>{for(const dx of [-W,0,W])for(const dy of [-H,0,H]){const X=x+dx,Y=y+dy;if(X+r>=0&&X-r<=W&&Y+r>=0&&Y-r<=H)fn(X,Y)}};
+  function groundTex(kind,r){
+    const N=512,c=mk(N,N),x=c.getContext('2d');
+    const P={grass:['#4a7f32',['#5f9a3c','#3f6e2a','#79ad4a','#36602a']],dry:['#b0904c',['#c9a85a','#8f7238','#d8bf78','#9c8040']],
+      litter:['#2f2418',['#4a3520','#3a5a2a','#5c4128','#2a4a22']],litter2:['#4a3320',['#b5562a','#d08a2a','#8a3a22','#c9a23a','#6a4a2a']],
+      moss:['#33502c',['#4a6e36','#2a4424','#5c7a3c']],sand:['#dcb57c',['#e8c892','#c9a066','#f0d6a8']],lichen:['#7d8270',['#a9b08a','#c9c7b0','#9a6a3a','#5f6656']]}[kind];
+    x.fillStyle=P[0];x.fillRect(0,0,N,N);x.lineCap='round';
+    if(kind==='grass'||kind==='dry')for(let i=0;i<7000;i++){const px=r()*N,py=r()*N,a=-Math.PI/2+(r()-.5)*1.2,l=6+r()*12;x.strokeStyle=P[1][i%4];x.lineWidth=1+r()*1.5;
+      wrap(N,N,px,py,l,(X,Y)=>{x.beginPath();x.moveTo(X,Y);x.lineTo(X+Math.cos(a)*l,Y+Math.sin(a)*l);x.stroke()})}
+    else if(kind==='litter'||kind==='litter2')for(let i=0;i<(kind==='litter'?520:680);i++){const px=r()*N,py=r()*N,a=r()*6.3,w=5+r()*8,col=P[1][Math.floor(r()*P[1].length)];
+      wrap(N,N,px,py,w*1.7,(X,Y)=>{x.fillStyle=col;x.beginPath();x.ellipse(X,Y,w*1.6,w*.7,a,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.28)';x.lineWidth=1;x.beginPath();x.moveTo(X-Math.cos(a)*w*1.5,Y-Math.sin(a)*w*1.5);x.lineTo(X+Math.cos(a)*w*1.5,Y+Math.sin(a)*w*1.5);x.stroke()})}
+    else if(kind==='moss'||kind==='lichen'){for(let i=0;i<2600;i++){const px=r()*N,py=r()*N,w=2+r()*7,col=P[1][Math.floor(r()*P[1].length)],al=.5+r()*.5;
+        wrap(N,N,px,py,w,(X,Y)=>{x.globalAlpha=al;x.fillStyle=col;x.beginPath();x.arc(X,Y,w,0,7);x.fill()})}
+      x.globalAlpha=1;if(kind==='moss'){x.strokeStyle='#7a5434';x.lineWidth=1.2;for(let i=0;i<520;i++){const px=r()*N,py=r()*N,a=r()*6.3;wrap(N,N,px,py,10,(X,Y)=>{x.beginPath();x.moveTo(X,Y);x.lineTo(X+Math.cos(a)*10,Y+Math.sin(a)*10);x.stroke()})}}}
+    else if(kind==='sand'){for(let i=0;i<9000;i++){x.fillStyle=P[1][i%3];x.fillRect(r()*N,r()*N,1.5,1.5)}
+      x.lineWidth=3;for(let k=0;k<14;k++){x.strokeStyle=k%2?'rgba(255,240,210,.35)':'rgba(150,100,50,.2)';x.beginPath();for(let X=0;X<=N;X+=8){const Y=k*N/14+Math.sin(X/N*12.566+k)*10;X?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke()}}
+    const t=tex(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(22,22);return t;
+  }
+  function rippleTex(){const N=256,c=mk(N,N),x=c.getContext('2d'),im=x.createImageData(N,N),W=[[1,2,0],[3,-1,1.3],[-2,3,2.1],[5,1,.7],[1,-6,2.8],[7,4,1.9]];
+    const h=(u,v)=>W.reduce((a,[kx,ky,p],i)=>a+Math.sin(6.2832*(kx*u+ky*v)/N+p)/(1+i*.4),0);
+    for(let v=0;v<N;v++)for(let u=0;u<N;u++){const dx=h(u+1,v)-h(u-1,v),dy=h(u,v+1)-h(u,v-1),l=Math.hypot(dx,dy,.6),i=(v*N+u)*4;im.data[i]=128-127*dx/l;im.data[i+1]=128-127*dy/l;im.data[i+2]=128+127*.6/l;im.data[i+3]=255}
+    x.putImageData(im,0,0);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;return t}
+  const radial=(inner,stops)=>{const c=mk(256,256),x=c.getContext('2d'),g=x.createRadialGradient(128,128,0,128,128,128);for(const [p,col] of stops)g.addColorStop(p,col);x.fillStyle=g;x.fillRect(0,0,256,256);return new T.CanvasTexture(c)};
+  /* Décor panoramique : ciel, astre, nuages, deux plans de paysage, bande de brume au pied */
+  function backdrop(id,hb,tod,r,fogC){
+    const W=2048,H=512,hy=Math.round(H*.87),c=mk(W,H),x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,hy);
+    if(tod==='night'){g.addColorStop(0,'#02050d');g.addColorStop(.7,'#0d1a33');g.addColorStop(1,'#22345a')}
+    else if(tod==='dusk'){g.addColorStop(0,'#26305c');g.addColorStop(.5,'#9a5a86');g.addColorStop(.85,'#f08a5a');g.addColorStop(1,'#ffcf8a')}
+    else{g.addColorStop(0,hb.sky[0]);g.addColorStop(1,hb.sky[1])}
+    x.fillStyle=g;x.fillRect(0,0,W,H);
+    if(tod==='night'){for(let i=0;i<800;i++){x.fillStyle=`rgba(255,255,255,${.2+r()*.8})`;const s=r()<.08?2:1;x.fillRect(r()*W,r()*hy*.85,s,s)}
+      const mx=W*.62,my=H*.2,gl=x.createRadialGradient(mx,my,10,mx,my,130);gl.addColorStop(0,'rgba(220,230,255,.35)');gl.addColorStop(1,'rgba(220,230,255,0)');x.fillStyle=gl;x.fillRect(mx-130,my-130,260,260);x.fillStyle='#f3f1e4';x.beginPath();x.arc(mx,my,20,0,7);x.fill()}
+    else{const sx=W*.62,sy=tod==='dusk'?hy-50:H*.16,R0=tod==='dusk'?340:220,gl=x.createRadialGradient(sx,sy,8,sx,sy,R0);gl.addColorStop(0,tod==='dusk'?'rgba(255,225,160,.95)':'rgba(255,255,240,.75)');gl.addColorStop(1,'rgba(255,240,200,0)');x.fillStyle=gl;x.fillRect(sx-R0,sy-R0,R0*2,R0*2);
+      x.filter='blur(14px)';x.fillStyle=tod==='dusk'?'rgba(255,180,170,.42)':'rgba(255,255,255,.55)';
+      for(let i=0;i<16;i++){const cx=r()*W,cy=30+r()*hy*.5,w=80+r()*210;for(const dx of [-W,0,W]){x.beginPath();x.ellipse(cx+dx,cy,w,w*.2,0,0,7);x.fill();x.beginPath();x.ellipse(cx+dx+w*.4,cy-10,w*.5,w*.18,0,0,7);x.fill()}}
+      x.filter='none'}
+    const tint=tod==='night'?'rgba(8,16,34,.74)':tod==='dusk'?'rgba(110,60,80,.42)':null;
+    const layer=(fn,haze)=>{const L=mk(W,H),y=L.getContext('2d');fn(y);y.globalCompositeOperation='source-atop';
+      if(haze){y.fillStyle=rgba(fogC,haze);y.fillRect(0,0,W,H)}if(tint){y.fillStyle=tint;y.fillRect(0,0,W,H)}x.drawImage(L,0,0)};
+    const ridge=(y,col,base,amps)=>{y.fillStyle=col;y.beginPath();y.moveTo(0,H);for(let X=0;X<=W;X+=8){let v=0;for(const [a,k,p] of amps)v+=a*Math.sin(6.2832*k*X/W+p);y.lineTo(X,base-v)}y.lineTo(W,H);y.closePath();y.fill()};
+    const rep=(n,fn)=>{for(let i=0;i<n;i++){const px=r()*W,a=r(),b=r();for(const dx of [-W,0,W])fn(px+dx,a,b)}};
+    const blob=(y,X,Y,R)=>{y.beginPath();y.arc(X,Y,R,0,7);y.fill()};
+    const spruce=(y,X,base,h,w)=>{y.beginPath();y.moveTo(X,base-h);for(let k=1;k<=5;k++){const yy=base-h+h*k/5;y.lineTo(X+w*k/5,yy);if(k<5)y.lineTo(X+w*k/5*.45,yy)}
+      y.lineTo(X+w*.08,base+4);y.lineTo(X-w*.08,base+4);for(let k=5;k>=1;k--){const yy=base-h+h*k/5;if(k<5)y.lineTo(X-w*k/5*.45,yy);y.lineTo(X-w*k/5,yy)}y.closePath();y.fill()};
+    const broad=(y,X,base,h)=>{y.fillRect(X-h*.04,base-h*.5,h*.08,h*.5+4);for(const [dx,dy,s] of [[0,-.72,.26],[-.2,-.58,.2],[.2,-.6,.21],[-.1,-.88,.18],[.12,-.86,.17]])blob(y,X+dx*h,base+dy*h,s*h)};
+    const acacia=(y,X,base,h)=>{y.lineWidth=h*.05;y.strokeStyle=y.fillStyle;y.beginPath();y.moveTo(X,base+4);y.lineTo(X,base-h*.55);y.lineTo(X-h*.25,base-h*.9);y.moveTo(X,base-h*.55);y.lineTo(X+h*.3,base-h*.88);y.stroke();y.beginPath();y.ellipse(X,base-h*.95,h*.75,h*.12,0,0,7);y.fill()};
+    const P=hb;
+    if(id==='savanna'){layer(y=>ridge(y,P.far,hy-6,[[9,2,1],[5,5,2]]),.25);layer(y=>{ridge(y,P.mid,hy+3,[[2,7,0]]);y.fillStyle='#4a3e22';rep(8,(X,a)=>acacia(y,X,hy+3,40+a*45))},0)}
+    if(id==='rainforest'){layer(y=>{ridge(y,P.far,hy-70,[[14,3,0],[8,8,1]]);y.fillStyle=P.far;rep(90,(X,a,b)=>blob(y,X,hy-80-a*70,30+b*40))},.3);
+      layer(y=>{ridge(y,P.mid,hy-30,[[10,5,2]]);y.fillStyle=P.mid;rep(70,(X,a,b)=>blob(y,X,hy-40-a*50,40+b*50));y.fillStyle='#1b3a26';rep(10,(X,a)=>{y.fillRect(X-5,hy-200-a*60,10,220);blob(y,X,hy-200-a*60,50+a*30)})},0)}
+    if(id==='boreal'){layer(y=>{ridge(y,P.far,hy-10,[[6,3,0]]);y.fillStyle=P.far;rep(260,(X,a)=>spruce(y,X,hy-8,28+a*40,9+a*6))},.3);
+      layer(y=>{ridge(y,P.mid,hy+4,[[4,5,1]]);y.fillStyle=P.mid;rep(110,(X,a)=>spruce(y,X,hy+4,60+a*100,16+a*14))},0)}
+    if(id==='deciduous'){layer(y=>{ridge(y,P.far,hy-26,[[10,4,0],[6,9,1]]);y.fillStyle=P.far;rep(90,(X,a,b)=>blob(y,X,hy-34-a*25,26+b*22))},.3);
+      layer(y=>{ridge(y,P.mid,hy+4,[[3,6,1]]);y.fillStyle=P.mid;rep(36,(X,a)=>broad(y,X,hy+4,110+a*90))},0)}
+    if(id==='prairie'){layer(y=>{ridge(y,P.far,hy-34,[[20,2,0],[9,5,1]]);y.fillStyle='#5f8a4a';rep(12,(X,a)=>broad(y,X,hy-30,30+a*24))},.35);
+      layer(y=>{ridge(y,P.mid,hy-8,[[12,3,2],[5,7,0]]);for(const col of ['#f2f2f2','#f5d33a','#e8669a','#a06ad8'])for(let i=0;i<160;i++){y.fillStyle=col;const X=r()*W,Y=hy-4+r()*(H-hy);y.fillRect(X,Y,3,3)}},0)}
+    if(id==='desert'){layer(y=>ridge(y,P.far,hy-46,[[28,2,0],[12,5,1]]),.25);layer(y=>{ridge(y,P.mid,hy-12,[[20,3,1],[8,8,2]]);y.fillStyle='#4f6a3a';rep(9,(X,a)=>{const h=30+a*40;y.fillRect(X-4,hy-12-h,8,h+14);y.fillRect(X-16,hy-12-h*.6,6,h*.25);y.fillRect(X-16,hy-12-h*.6,14,5);y.fillRect(X+10,hy-12-h*.75,6,h*.3);y.fillRect(X+4,hy-12-h*.48,12,5)})},0)}
+    if(id==='wetland'){layer(y=>{ridge(y,P.far,hy-24,[[8,3,0]]);y.fillStyle=P.far;rep(100,(X,a,b)=>blob(y,X,hy-30-a*24,22+b*22))},.3);
+      layer(y=>{y.fillStyle=P.mid;ridge(y,P.mid,hy+2,[[2,9,0]]);y.lineCap='round';rep(320,(X,a,b)=>{const h=30+a*70;y.strokeStyle=P.mid;y.lineWidth=2.5;y.beginPath();y.moveTo(X,hy+4);y.quadraticCurveTo(X+(b-.5)*10,hy-h*.5,X+(b-.5)*16,hy-h);y.stroke();if(b<.25){y.fillStyle='#4a3020';y.fillRect(X+(b-.5)*16-3,hy-h,6,16)}})},0)}
+    if(id==='tundra'){layer(y=>{y.fillStyle=P.far;rep(9,(X,a)=>{const h=110+a*120,w=h*1.7;y.fillStyle=P.far;y.beginPath();y.moveTo(X-w,hy);y.lineTo(X-w*.3,hy-h*.7);y.lineTo(X,hy-h);y.lineTo(X+w*.35,hy-h*.6);y.lineTo(X+w,hy);y.fill();
+        y.fillStyle='#f4f7fa';y.beginPath();y.moveTo(X-w*.18,hy-h*.78);y.lineTo(X,hy-h);y.lineTo(X+w*.2,hy-h*.72);y.lineTo(X+w*.06,hy-h*.78);y.lineTo(X-w*.05,hy-h*.7);y.fill()});ridge(y,P.far,hy-10,[[5,4,0]])},.3);
+      layer(y=>ridge(y,P.mid,hy-2,[[8,4,1],[4,9,0]]),0)}
+    const gb=x.createLinearGradient(0,H*.84,0,H*.885);gb.addColorStop(0,rgba(fogC,0));gb.addColorStop(1,fogC);x.fillStyle=gb;x.fillRect(0,H*.84,W,H*.045);x.fillStyle=fogC;x.fillRect(0,H*.885,W,H);
+    return c;
+  }
+  /* Feuille, nénuphar, pétale : dessinés sur une texture transparente, posés sur une surface courbée */
+  function leafTex(col,lily,r){
+    const N=512,c=mk(N,N),x=c.getContext('2d'),path=new Path2D();
+    if(lily){path.moveTo(256,256);path.arc(256,256,250,-Math.PI/2+.16,Math.PI*1.5-.16);path.closePath()}
+    else{path.moveTo(256,508);for(let i=1;i<=40;i++){const u=i/40;path.lineTo(256+230*Math.pow(Math.sin(Math.PI*u),.85)*(1-.3*u),508-500*u)}for(let i=39;i>=1;i--){const u=i/40;path.lineTo(256-230*Math.pow(Math.sin(Math.PI*u),.85)*(1-.3*u),508-500*u)}path.closePath()}
+    x.save();x.clip(path);const g=x.createRadialGradient(256,300,20,256,256,320);g.addColorStop(0,mix(col,'#ffffff',.06));g.addColorStop(1,mix(col,'#000000',.38));x.fillStyle=g;x.fillRect(0,0,N,N);
+    x.strokeStyle=mix(col,'#ffffff',.22);x.lineCap='round';
+    if(lily){x.lineWidth=3;for(let k=0;k<24;k++){const a=k/24*6.2832;x.beginPath();x.moveTo(256,256);x.lineTo(256+Math.cos(a)*250,256+Math.sin(a)*250);x.stroke()}}
+    else{x.lineWidth=9;x.beginPath();x.moveTo(256,512);x.lineTo(256,10);x.stroke();x.lineWidth=4;for(let k=1;k<9;k++){const yy=512-k*54;for(const sd of [-1,1]){x.beginPath();x.moveTo(256,yy);x.quadraticCurveTo(256+sd*80,yy-36,256+sd*230,yy-120);x.stroke()}}}
+    for(let i=0;i<3000;i++){x.fillStyle=`rgba(${r()<.5?0:255},${r()<.5?40:255},0,.04)`;x.fillRect(r()*N,r()*N,2,2)}
+    x.restore();x.strokeStyle=mix(col,'#000000',.45);x.lineWidth=4;x.stroke(path);return tex(c);
+  }
+  function leafMesh(col,len,lily,r){
+    const w=lily?len:len*.62,g=new T.PlaneGeometry(w,len,18,26).rotateX(-Math.PI/2),p=g.attributes.position;
+    if(!lily)for(let i=0;i<p.count;i++){const X=p.getX(i),Z=p.getZ(i);p.setY(i,-.07*X*X-.012*Z*Z+.02*Math.sin(X*2.1))}
+    g.computeVertexNormals();
+    const m=new T.Mesh(g,new T.MeshStandardMaterial({map:leafTex(col,lily,r),alphaTest:.5,side:T.DoubleSide,roughness:.5}));m.receiveShadow=true;return m;
+  }
+  function petalTex(col){const c=mk(128,256),x=c.getContext('2d');x.beginPath();x.ellipse(64,128,58,124,0,0,7);x.closePath();x.save();x.clip();
+    const g=x.createLinearGradient(0,256,0,0);g.addColorStop(0,mix(col,'#ffffff',.5));g.addColorStop(.3,col);g.addColorStop(1,mix(col,'#000000',.08));x.fillStyle=g;x.fillRect(0,0,128,256);
+    x.strokeStyle=mix(col,'#000000',.15);x.lineWidth=1.5;for(let k=-2;k<=2;k++){x.beginPath();x.moveTo(64,256);x.quadraticCurveTo(64+k*14,128,64+k*20,0);x.stroke()}x.restore();return tex(c)}
+  function flowerMesh(hb,water){
+    const G=new T.Group(),pm=new T.MeshStandardMaterial({map:petalTex(hb.petal),alphaTest:.5,side:T.DoubleSide,roughness:.55});
+    for(let row=0;row<2;row++)for(let i=0;i<14;i++){const L=row?1.9:2.5,g=new T.PlaneGeometry(.95,L,4,10).rotateX(-Math.PI/2).translate(0,0,-(L/2+.7)),p=g.attributes.position;
+      for(let k=0;k<p.count;k++){const z=-p.getZ(k)-.7;p.setY(k,(row?.09:.05)*z*z-.05+row*.02)}g.computeVertexNormals();
+      const m=new T.Mesh(g,pm);m.rotation.y=(i+row*.5)/14*6.2832;m.receiveShadow=true;G.add(m)}
+    const c=mk(256,256),x=c.getContext('2d');x.fillStyle=hb.disk;x.fillRect(0,0,256,256);for(let i=0;i<500;i++){const a=i*2.39996,rr=Math.sqrt(i/500)*126;x.fillStyle=i%2?mix(hb.disk,'#000000',.35):mix(hb.disk,'#ffffff',.25);x.beginPath();x.arc(128+Math.cos(a)*rr,128+Math.sin(a)*rr,3.2,0,7);x.fill()}
+    const disk=new T.Mesh(new T.CylinderGeometry(.85,.95,.3,40),new T.MeshStandardMaterial({map:tex(c),roughness:.8}));disk.position.y=-.15;disk.receiveShadow=true;disk.castShadow=true;G.add(disk);
+    return G;
+  }
+  function barkTex(hb,r){const c=mk(512,512),x=c.getContext('2d');x.fillStyle=hb.bark;x.fillRect(0,0,512,512);
+    if(hb.birch){x.fillStyle='#1d1d1d';for(let i=0;i<120;i++){const X=r()*512,Y=r()*512,w=10+r()*40;wrap(512,512,X,Y,w,(A,B)=>x.fillRect(A,B,w,2+r()*4))}}
+    else{x.lineWidth=3;for(let i=0;i<160;i++){const X=r()*512;x.strokeStyle=r()<.5?mix(hb.bark,'#000000',.4):mix(hb.bark,'#ffffff',.12);x.beginPath();for(let Y=0;Y<=512;Y+=16){const xx=X+Math.sin(Y/40+i)*6;Y?x.lineTo(xx,Y):x.moveTo(xx,Y)}x.stroke()}}
+    const t=tex(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(2,3);return t}
+  function rockMesh(hb,r,sx,sy,sz){const g=new T.IcosahedronGeometry(1,5),p=g.attributes.position,v=new T.Vector3(),o1=r()*9,o2=r()*9;
+    for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const n=1+.12*Math.sin(v.x*3.1+o1)*Math.sin(v.y*2.7+o2)*Math.sin(v.z*3.3)+.04*Math.sin(v.x*9+v.z*7+o1);p.setXYZ(i,v.x*n*sx,v.y*n*sy,v.z*n*sz)}
+    g.computeVertexNormals();g.computeBoundingBox();
+    const c=mk(256,256),x=c.getContext('2d');x.fillStyle=hb.rock;x.fillRect(0,0,256,256);for(let i=0;i<2500;i++){x.fillStyle=`rgba(${r()<.5?0:255},${r()<.5?0:255},${r()<.5?0:255},.08)`;x.fillRect(r()*256,r()*256,3,3)}
+    if(hb===HAB.tundra||hb===HAB.boreal)for(let i=0;i<60;i++){x.fillStyle=r()<.6?'rgba(201,192,138,.7)':'rgba(208,138,58,.55)';x.beginPath();x.arc(r()*256,r()*256,1.5+r()*3.5,0,7);x.fill()}
+    const m=new T.Mesh(g,new T.MeshStandardMaterial({map:tex(c),roughness:.95}));m.receiveShadow=true;m.castShadow=true;return m}
+  const stemTo=(G,a,gy,col)=>{const cu=new T.CatmullRomCurve3([a,V3(a.x+.25,(a.y+gy)/2,a.z+.35),V3(a.x+.35,gy-.1,a.z+.6)]),m=new T.Mesh(new T.TubeGeometry(cu,20,.11,8,false),new T.MeshStandardMaterial({color:col,roughness:.6}));m.receiveShadow=true;G.add(m)};
+  const V3=(a,b,c)=>new T.Vector3(a,b,c);
+  /* Végétation et objets du sol, loin de l'insecte */
+  function props(G,id,hb,r,gy){
+    const ring=(rmin,rmax)=>{const rr=Math.sqrt(lerp(rmin*rmin,rmax*rmax,r())),a=r()*6.2832;return[Math.cos(a)*rr,Math.sin(a)*rr,rr]};
+    const blades=(n,cols,hn,hf)=>{const geo=new T.PlaneGeometry(.07,1,1,4);geo.translate(0,.5,0);const p=geo.attributes.position;for(let i=0;i<p.count;i++){const yy=p.getY(i);p.setX(i,p.getX(i)*(1-yy*.9));p.setZ(i,.25*yy*yy)}geo.computeVertexNormals();
+      const im=new T.InstancedMesh(geo,new T.MeshStandardMaterial({side:T.DoubleSide,roughness:.85}),n),o=new T.Object3D(),c=new T.Color();
+      for(let i=0;i<n;i++){const [X,Z,rr]=ring(2.6,16),h=rr<9?hn*(.6+r()*.6):hf*(.5+r()*.8);o.position.set(X,0,Z);o.rotation.set((r()-.5)*.3,r()*6.28,(r()-.5)*.3);o.scale.set(1+r(),h,1);o.updateMatrix();im.setMatrixAt(i,o.matrix);c.set(cols[Math.floor(r()*cols.length)]);im.setColorAt(i,c)}
+      im.receiveShadow=true;G.add(im)};
+    const dots=(n,cols,hmax)=>{const im=new T.InstancedMesh(new T.SphereGeometry(.07,8,6),new T.MeshStandardMaterial({roughness:.6}),n),o=new T.Object3D(),c=new T.Color();
+      for(let i=0;i<n;i++){const [X,Z]=ring(3,14);o.position.set(X,hmax*(.4+r()*.6),Z);o.updateMatrix();im.setMatrixAt(i,o.matrix);c.set(cols[i%cols.length]);im.setColorAt(i,c)}G.add(im)};
+    const stones=(n,col,rmin,rmax,s)=>{const m=new T.MeshStandardMaterial({color:col,roughness:.95});for(let i=0;i<n;i++){const [X,Z]=ring(rmin,rmax),q=new T.Mesh(new T.DodecahedronGeometry(1,1),m),k=s*(.3+r()*.9);q.scale.set(k*(1+r()),k*.5,k*(1+r()));q.position.set(X,k*.1,Z);q.rotation.y=r()*6;q.receiveShadow=true;G.add(q)}};
+    const mTrunk=new T.MeshStandardMaterial({color:hb.birch?'#e9e5dc':'#4a3a2c',roughness:.9});
+    const spruceT=(X,Z,h)=>{const t=new T.Mesh(new T.CylinderGeometry(.12*h/6,.18*h/6,h*.25,8),mTrunk);t.position.set(X,h*.12,Z);G.add(t);const mc=new T.MeshStandardMaterial({color:'#1f3d2e',roughness:.9});
+      for(let k=0;k<4;k++){const c=new T.Mesh(new T.ConeGeometry(h*(.32-k*.06),h*.38,10),mc);c.position.set(X,h*(.3+k*.18),Z);G.add(c)}};
+    const broadT=(X,Z,h,col)=>{const t=new T.Mesh(new T.CylinderGeometry(.14*h/6,.22*h/6,h*.6,8),mTrunk);t.position.set(X,h*.3,Z);G.add(t);const mc=new T.MeshStandardMaterial({color:col,roughness:.85});
+      for(let k=0;k<4;k++){const c=new T.Mesh(new T.IcosahedronGeometry(h*(.2+r()*.1),1),mc);c.position.set(X+(r()-.5)*h*.35,h*(.62+r()*.25),Z+(r()-.5)*h*.35);G.add(c)}};
+    if(id==='prairie'){blades(2600,['#5f9a3c','#4a8030','#78ad48','#3e6e2a'],.38,.8);dots(220,['#e8669a','#f5d33a','#f2f2f2','#a06ad8'],.75)}
+    if(id==='savanna'){blades(2400,['#c9a24a','#b08a3a','#dcbf72','#9c7a34'],.35,.85);stones(10,'#9a7a5a',4,14,.5);
+      for(let i=0;i<4;i++){const [X,Z]=ring(13,24),h=4+r()*2,t=new T.Mesh(new T.CylinderGeometry(.12,.2,h,8),mTrunk);t.position.set(X,h/2,Z);G.add(t);const c=new T.Mesh(new T.CylinderGeometry(h*.55,h*.4,h*.16,16),new T.MeshStandardMaterial({color:'#5c6a2a',roughness:.9}));c.position.set(X,h,Z);G.add(c)}}
+    if(id==='tundra'){blades(700,['#9a8a5a','#7d8a5a','#b0a070'],.2,.35);dots(70,['#f5d33a','#f2f2f2','#d070c0'],.25);stones(45,'#8d8f8a',3,16,.7)}
+    if(id==='desert'){stones(26,'#b8865a',3.5,16,.8);for(let i=0;i<5;i++){const [X,Z]=ring(12,22),h=1.5+r()*2,m=new T.MeshStandardMaterial({color:'#4f7a3a',roughness:.7}),c=new T.Mesh(new T.CapsuleGeometry(.28,h,4,10),m);c.position.set(X,h/2+.2,Z);G.add(c);const b=new T.Mesh(new T.CapsuleGeometry(.18,h*.35,4,8),m);b.position.set(X+.4,h*.55,Z);G.add(b)}}
+    if(id==='boreal'){stones(14,'#7d817c',4,14,.6);for(let i=0;i<46;i++){const [X,Z]=ring(9,28);spruceT(X,Z,5+r()*5)}}
+    if(id==='deciduous'){blades(300,['#4a7a30','#5f8f3a'],.25,.45);for(let i=0;i<28;i++){const [X,Z]=ring(10,28);broadT(X,Z,5+r()*4,['#3f7a36','#4f8a3a','#5c9a3e'][i%3])}}
+    if(id==='rainforest'){for(let i=0;i<30;i++){const [X,Z]=ring(11.5,19),f=leafMesh(['#2f7d3a','#3a8f44','#25663a'][i%3],2.4+r()*2.6,false,r);f.position.set(X,.4+r()*1.2,Z);f.rotation.set(-.5+r()*.4,r()*6.28,(r()-.5)*.6);G.add(f)}
+      for(let i=0;i<22;i++){const [X,Z]=ring(11,28);broadT(X,Z,8+r()*6,['#1f5a30','#2b6a3a'][i%2])}}
+    if(id==='wetland'){const im=new T.InstancedMesh(new T.CylinderGeometry(.025,.04,1,5).translate(0,.5,0),new T.MeshStandardMaterial({color:'#4f7a3a',roughness:.8}),360),hd=new T.InstancedMesh(new T.CapsuleGeometry(.07,.25,3,6),new T.MeshStandardMaterial({color:'#5a3a22',roughness:.9}),90),o=new T.Object3D();
+      for(let i=0,j=0;i<360;i++){const [X,Z]=ring(11.5,19),h=1+r()*1.4;o.position.set(X,0,Z);o.rotation.set((r()-.5)*.2,0,(r()-.5)*.2);o.scale.set(1,h,1);o.updateMatrix();im.setMatrixAt(i,o.matrix);if(i%4===0&&j<90){o.scale.set(1,1,1);o.position.set(X,h*.95,Z);o.updateMatrix();hd.setMatrixAt(j++,o.matrix)}}
+      G.add(im,hd);for(let i=0;i<18;i++){const [X,Z]=ring(3.5,12),p=leafMesh('#3f8a3a',.8+r()*.9,true,r);p.position.set(X,.01,Z);p.rotation.y=r()*6.28;G.add(p)}}
+  }
+  function applyLights(hab,tod){const hb=hab!=='studio'&&HAB[hab];
+    const L=tod==='night'?{k:.6,kc:'#a9bcff',kp:[-3,7,2],h:.25,hs:'#40507a',hg:'#101418',r:.45,ex:.95}:tod==='dusk'?{k:1.4,kc:'#ffb37a',kp:[6,2.6,2.5],h:.32,hs:'#ffc39a',hg:'#3a2a2a',r:.9,ex:1.05}
+      :hb?{k:1.6,kc:hb.light,kp:[3.5,7,3.2],h:.5,hs:hb.sky[1],hg:hb.gc,r:.7,ex:1.05}:{k:1.5,kc:'#fff1dc',kp:[3.2,6.5,3.6],h:.35,hs:'#ffffff',hg:'#2a3a3a',r:.8,ex:1.05};
+    key.intensity=L.k;key.color.set(L.kc);key.position.set(...L.kp);hemiL.intensity=L.h;hemiL.color.set(L.hs);hemiL.groundColor.set(L.hg);rim.intensity=L.r;R.toneMappingExposure=L.ex}
+  function applyBg(){const st=curHab==='studio';if(st)scene.background=bgTex[bgName]||null;fig.classList.toggle('alpha',st&&bgName==='alpha');fig.classList.toggle('light',st&&bgName==='planche')}
+  function setBg(name){bgName=name;applyBg()}
+  function setScene(s){
+    const hab=HAB[s.hab]?s.hab:'studio',sup=s.sup,tod=s.tod,k2=hab+'|'+sup+'|'+tod;
+    curHab=hab;applyLights(hab,tod);
+    if(k2===sceneKey){applyBg();return}sceneKey=k2;
+    if(envG){scene.remove(envG);envG.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){for(const q of ['map','normalMap','alphaMap'])if(o.material[q])o.material[q].dispose();o.material.dispose()}})}
+    if(habEnv){habEnv.dispose();habEnv=null}
+    envG=new T.Group();water=null;rings=[];air=sup==='air';
+    const hb=HAB[hab],r=rng(hash(k2)),wet=hab==='wetland',studio=hab==='studio';
+    const gy=sup==='air'?-2.6:sup==='leaf'?(wet?-.03:-1.7):sup==='flower'?(wet?-.12:-2):sup==='branch'?(wet?-1.6:-3.2):sup==='rock'?-1.3:sup==='water'?(wet?0:-.04):0;
+    floor.position.y=gy;floor.visible=studio;
+    const G=new T.Group();G.position.y=gy;envG.add(G);
+    const rip=()=>{const t=rippleTex();t.repeat.set(wet?16:4,wet?16:4);water=t;return t};
+    const waterMat=(pool)=>new T.MeshPhysicalMaterial({color:hb.water||'#2c5a63',roughness:.06,metalness:0,normalMap:rip(),normalScale:new T.Vector2(.45,.45),clearcoat:1,clearcoatRoughness:.04,envMapIntensity:1.3,
+      transparent:pool,alphaMap:pool?radial(0,[[0,'#fff'],[.72,'#fff'],[1,'#000']]):null,depthWrite:!pool});
+    if(studio){scene.fog=null;scene.environment=studioEnv;applyBg()}
+    else{
+      const fogC=tod==='night'?mix(hb.fog,'#0a1426',.85):tod==='dusk'?mix(hb.fog,'#b86a5a',.45):hb.fog;
+      const bd=backdrop(hab,hb,tod,r,fogC),bt=tex(bd);bt.anisotropy=4;
+      const cyl=new T.Mesh(new T.CylinderGeometry(36,36,26,96,1,true),new T.MeshBasicMaterial({map:bt,side:T.BackSide,fog:false,depthWrite:false}));cyl.position.y=gy-3+13;cyl.renderOrder=-1;envG.add(cyl);
+      const gnd=new T.Mesh(new T.CircleGeometry(35.5,72).rotateX(-Math.PI/2),wet?waterMat(false):new T.MeshStandardMaterial({map:groundTex(hb.ground,r),roughness:1}));gnd.receiveShadow=true;G.add(gnd);
+      props(G,hab,hb,r,gy);
+      scene.fog=new T.Fog(fogC,10,35);scene.background=new T.Color(fogC);
+      const ec=mk(1024,512),e=ec.getContext('2d');e.drawImage(bd,0,0,2048,Math.round(512*.885),0,0,1024,256);e.fillStyle=mix(hb.gc,fogC,.3);e.fillRect(0,256,1024,256);
+      const et=new T.CanvasTexture(ec);et.mapping=T.EquirectangularReflectionMapping;et.encoding=T.sRGBEncoding;const pm=new T.PMREMGenerator(R);habEnv=pm.fromEquirectangular(et).texture;et.dispose();pm.dispose();scene.environment=habEnv;
+      applyBg();
+    }
+    /* Le support sous l'insecte : sa surface est toujours à la hauteur 0 */
+    if(sup==='leaf'){if(wet){const p=leafMesh(hb.leaf,7.5,true,r);envG.add(p)}else{const l=leafMesh(hb.leaf,8,false,r);envG.add(l);stemTo(envG,V3(0,-.05,4),gy,mix(hb.leaf,'#000000',.15))}}
+    if(sup==='flower'){envG.add(flowerMesh(hb,wet));if(wet){const p=leafMesh('#3f8a3a',6.5,true,r);p.position.y=-.1;envG.add(p)}else stemTo(envG,V3(0,-.3,0),gy,'#4f7a3a')}
+    if(sup==='branch'){const g=new T.CylinderGeometry(1,1,16,40,1).rotateX(Math.PI/2);g.scale(2.6,1.6,1);const m=new T.Mesh(g,new T.MeshStandardMaterial({map:barkTex(hb,r),roughness:.95}));m.position.y=-1.6;m.receiveShadow=true;envG.add(m);
+      const tw=new T.Mesh(new T.CylinderGeometry(.08,.16,3.2,8),m.material);tw.position.set(2.4,.2,-3.6);tw.rotation.set(.3,0,-1);envG.add(tw);
+      for(let i=0;i<4;i++){const l=leafMesh(hb.leaf,.9,false,r);l.position.set(3+i*.35,.7+i*.25,-3.5+(i%2?.3:-.3));l.rotation.set(-.4,i*1.4,.3);envG.add(l)}}
+    if(sup==='rock'){const m=rockMesh(hb,r,3.1,1.05,3.4);m.position.y=-m.geometry.boundingBox.max.y+.02;envG.add(m)}
+    if(sup==='water'&&!wet){const pool=new T.Mesh(new T.CircleGeometry(studio?5:6.5,64).rotateX(-Math.PI/2),waterMat(true));pool.receiveShadow=true;pool.renderOrder=1;envG.add(pool)}
+    if(sup==='water'){const rt=radial(0,[[0,'rgba(255,255,255,0)'],[.78,'rgba(255,255,255,0)'],[.88,'rgba(255,255,255,.7)'],[.95,'rgba(255,255,255,0)']]);
+      for(let i=0;i<2;i++){const m=new T.Mesh(new T.PlaneGeometry(2,2).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:rt,transparent:true,depthWrite:false,fog:false}));m.position.y=.01;m.renderOrder=2;rings.push(m);envG.add(m)}}
+    envG.traverse(o=>{if(o.isMesh&&o.material&&!o.material.transparent&&o!==envG)o.receiveShadow=true});
+    scene.add(envG);
+  }
+  function sceneAnim(t){
+    if(water)water.offset.set(t*.025,t*.018);
+    rings.forEach((m,i)=>{const ph=(t*.45+i*.5)%1,k=1.2+ph*3.2;m.scale.set(k,1,k);m.material.opacity=.9*(1-ph)});
+    if(root)root.position.y=air?Math.sin(t*1.7)*.12:0;
+  }
+  return{build,setBg,setScene,offscreen,cv,scene,bgTex,resize};
 }
 
 /* ---------- Interface ---------- */
@@ -2734,6 +2964,8 @@ function drawTag(){
   const b=document.createElement('b');b.textContent=nm(s);tag.append(b);
   const dl=document.createElement('dl'),mm=Math.round(s.mm*10)/10+' mm';
   const rows=[[tr('tType'),olab(s.order)],[tr('tFinish'),TXT[lang].e.finish[s.finish]],[tr('tSize'),s.mm?(lang==='fr'?mm.replace('.',','):mm):tr('tNoSize')],[tr('tAnalysis'),s.src==='claude'?'Claude':tr('tKw')]];
+  if(s.hab!=='studio'||s.sup!=='ground'){const e=TXT[lang].e,sp=e.sup[s.sup],hb=s.hab!=='studio'?e.hab[s.hab]:'';rows.push([tr('tHab'),hb?hb+(s.sup!=='ground'?', '+sp[0].toLowerCase()+sp.slice(1):''):sp])}
+  if(s.tod!=='day')rows.push([tr('tTod'),TXT[lang].e.tod[s.tod]]);
   if(S.user)rows.push([tr('tBy'),S.user.id]);
   for(const [k,v] of rows){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;dl.append(dt,dd)}
   const dots=document.createElement('div');dots.className='dots';
@@ -2743,9 +2975,20 @@ function drawTag(){
 function show(s,keepCtl){
   S.spec=s;
   if(!keepCtl){S.open=S.openK=s.wings==='elytra'?0:1;$('#tOpen').setAttribute('aria-pressed',!!S.open);if(!S.open){S.flap=false;$('#tFlap').setAttribute('aria-pressed',false)}}
-  if(three)three.build(s);
-  drawTag();if(!keepCtl)drawCtl();
+  if(!keepCtl)camFor(s);
+  if(three){three.build(s);three.setScene(s)}
+  drawTag();drawScene();if(!keepCtl)drawCtl();
 }
+/* Milieu de vie : listes, caméra adaptée, changements sans reconstruire l'insecte */
+function camFor(s){const st=s.hab==='studio';S.ph=st?1.05:1.38;S.zoom=st?1:1.3}
+function drawScene(){const s=S.spec;if(!s)return;
+  for(const k of ['hab','sup','tod']){const el=$('#'+k),o=TXT[lang].e[k];el.textContent='';for(const v in o){const op=document.createElement('option');op.value=v;op.textContent=o[v];el.append(op)}el.value=s[k]}
+  $('#swRow').hidden=s.hab!=='studio'}
+function sceneChanged(){if(three)three.setScene(S.spec);drawScene();drawTag();keep()}
+$('#hab').addEventListener('change',e=>{const s=S.spec,v=e.target.value;s.hab=v;if(HABSUP[v])s.sup=HABSUP[v];camFor(s);sceneChanged()});
+$('#sup').addEventListener('change',e=>{const v=e.target.value;S.spec.sup=v;
+  if(v==='air'&&S.spec.wings!=='none'){S.open=1;S.flap=true;$('#tOpen').setAttribute('aria-pressed',true);$('#tFlap').setAttribute('aria-pressed',true)}sceneChanged()});
+$('#tod').addEventListener('change',e=>{S.spec.tod=e.target.value;sceneChanged()});
 const GROUPS=[
  ['gShape',[['name','text'],['order','sel'],['finish','sel'],['head','num'],['thL','num'],['thW','num'],['abL','num'],['abW','num'],['abH','num'],['taper','num'],['waist','num'],['fuzz','num']]],
  ['gHead',[['eyeN','int'],['eye','num'],['eyeVar','chk'],['eyeGlow','chk'],['antN','int'],['ant','sel'],['antL','num'],['mouth','sel'],['horns','int']]],
@@ -2803,7 +3046,7 @@ function drawCtl(focus){
         const v=type==='chk'?el.checked:type==='num'||type==='int'?Number(el.value):el.value;
         if(out)out.textContent=shown(k,v);
         if(k==='name'){S.spec.name=v.replace(/\s+/g,' ').trim();drawTag();keep();return}
-        if(k==='order'){const o=S.spec;S.spec=clean({order:v,mm:o.mm,name:o.name,seed:o.seed},o.src);commit(false);return}
+        if(k==='order'){const o=S.spec;S.spec=clean({order:v,mm:o.mm,name:o.name,seed:o.seed,hab:o.hab,sup:o.sup,tod:o.tod},o.src);commit(false);return}
         setV(k,v);
         if(type==='sel'||type==='chk'){S.spec=clean(S.spec,S.spec.src);commit(true);if(REDRAW.has(k))drawCtl(k);return}
         cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>commit(true));
@@ -2951,11 +3194,11 @@ function startGuest(){const x=EX[0][lang][1],sp=parseLocal(x);$('#txt').value=x;
 const tog=(id,key,fn)=>$(id).addEventListener('click',e=>{const v=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',v);S[key]=key==='open'?+v:v;if(fn)fn(v)});
 tog('#tOpen','open');tog('#tFlap','flap',v=>{if(v&&!S.open){S.open=1;$('#tOpen').setAttribute('aria-pressed',true)}});tog('#tSpin','spin');
 $('#tSpin').setAttribute('aria-pressed',S.spin);
-$('#bView').addEventListener('click',()=>{S.th=.75;S.ph=1.05;S.zoom=1});
+$('#bView').addEventListener('click',()=>{S.th=.75;if(S.spec)camFor(S.spec)});
 function setBg(n){S.bg=n;if(three)three.setBg(n);document.querySelectorAll('[data-bg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bg===n));store.set('insectarium.bg',n)}
 document.querySelectorAll('[data-bg]').forEach(b=>b.addEventListener('click',()=>setBg(b.dataset.bg)));
 $('#fmt').addEventListener('change',()=>{setStage();if(three)three.resize()});
-document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;store.set('insectarium.lang',lang);apply();drawEx();drawProfile();drawTag();drawCtl();drawColl()}));
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;store.set('insectarium.lang',lang);apply();drawEx();drawProfile();drawTag();drawScene();drawCtl();drawColl()}));
 
 /* ---------- Exports ---------- */
 async function save(filename,blob){
@@ -2983,7 +3226,7 @@ $('#bMp4').addEventListener('click',async()=>{
   const [w,h]=dims(1),secs=+$('#dur').value,fps=30,n=secs*fps,th0=S.th,nap=()=>new Promise(r=>setTimeout(r,0));
   try{
     const res=await three.offscreen(w,h,async render=>{
-      if(S.bg==='alpha')three.scene.background=three.bgTex.vitrine;
+      if(S.bg==='alpha'&&S.spec.hab==='studio')three.scene.background=three.bgTex.vitrine;
       let cfg=null;
       if(window.VideoEncoder&&window.Mp4Muxer)for(const codec of ['avc1.640028','avc1.4d0028','avc1.420028']){const c={codec,width:w,height:h,bitrate:12e6,framerate:fps};try{if((await VideoEncoder.isConfigSupported(c)).supported){cfg=c;break}}catch(e){}}
       if(cfg){ /* Encodage image par image : fluide et exact, quelle que soit la vitesse de la machine */
