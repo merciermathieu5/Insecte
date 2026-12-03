@@ -2147,6 +2147,10 @@ const TXT={fr:{
  xWebm:"Ce navigateur ne produit pas de MP4 : la vidéo {f} est en format WebM.",
  sSaved:"Fichier {f} enregistré.",sDeclined:"Téléchargement annulé.",sRate:"Une demande de téléchargement est déjà ouverte. Réessaie dans un instant.",
  sHost:"Cette application ne peut pas enregistrer de fichiers. Ouvre la page dans un navigateur.",sUnavail:"Le téléchargement n'est pas disponible dans cette vue.",sSent:"Fichier {f} envoyé dans tes téléchargements.",
+ tParts:"Assemblage",hybName:"{t} hybride",gParts:"Assembler des parties",pBase:"Du type de base ({t})",
+ partsHint:"Choisis de quelle créature vient chaque partie. Tu peux aussi l'écrire dans ta description : « une tête de mante, des ailes de papillon et une queue de scorpion ».",
+ pt:{head:"Tête de…",eyes:"Yeux de…",antennae:"Antennes de…",mouth:"Pièces buccales de…",thorax:"Thorax de…",abdomen:"Abdomen de…",legs:"Pattes de…",wings:"Ailes de…",tail:"Queue de…"},
+ pn:{head:"tête",eyes:"yeux",antennae:"antennes",mouth:"pièces buccales",thorax:"thorax",abdomen:"abdomen",legs:"pattes",wings:"ailes",tail:"queue"},
  tGroup:"Groupe",tArach:"Arachnide, 8 pattes (ce n'est pas un insecte)",tLarva:"Larve d'insecte (deviendra papillon)",
  tType:"Type",tFinish:"Fini",tSize:"Taille",tNoSize:"non précisée",tAnalysis:"Analyse",tKw:"mots-clés",tBy:"Récolté par",rm:"Retirer {n}",
  hab:"Milieu de vie",sup:"Position",tod:"Moment",tHab:"Milieu",tTod:"Moment",
@@ -2188,6 +2192,10 @@ const TXT={fr:{
  xWebm:"This browser cannot produce MP4: the video {f} is in WebM format.",
  sSaved:"File {f} saved.",sDeclined:"Download cancelled.",sRate:"A download request is already open. Try again in a moment.",
  sHost:"This app cannot save files. Open the page in a browser.",sUnavail:"Downloads are not available in this view.",sSent:"File {f} sent to your downloads.",
+ tParts:"Assembled from",hybName:"Hybrid {t}",gParts:"Assemble parts",pBase:"From the base type ({t})",
+ partsHint:"Choose which creature each part comes from. You can also write it in your description: “a mantis head, butterfly wings and a scorpion tail”.",
+ pt:{head:"Head from…",eyes:"Eyes from…",antennae:"Antennae from…",mouth:"Mouthparts from…",thorax:"Thorax from…",abdomen:"Abdomen from…",legs:"Legs from…",wings:"Wings from…",tail:"Tail from…"},
+ pn:{head:"head",eyes:"eyes",antennae:"antennae",mouth:"mouthparts",thorax:"thorax",abdomen:"abdomen",legs:"legs",wings:"wings",tail:"tail"},
  tGroup:"Group",tArach:"Arachnid, 8 legs (not an insect)",tLarva:"Insect larva (will become a butterfly or moth)",
  tType:"Type",tFinish:"Finish",tSize:"Size",tNoSize:"not specified",tAnalysis:"Analysis",tKw:"keywords",tBy:"Collected by",rm:"Remove {n}",
  hab:"Habitat",sup:"Position",tod:"Time of day",tHab:"Habitat",tTod:"Time",
@@ -2224,7 +2232,7 @@ const BASE={order:'beetle',name:'',mm:0,head:.3,thL:.5,thW:.5,thH:.4,abL:1,abW:.
   body:'#2b2b2b',body2:'#111111',thC:'',headC:'',pattern:'none',finish:'glossy',eye:.1,eyeC:'#0a0a0a',
   ant:'filiform',antL:.6,legL:.8,legT:1,legC:'#1a1a1a',jump:0,raptor:0,
   wings:'elytra',pairs:2,span:1.2,wshape:'bee',wingC:'#ffffff',wing2:'#2a2018',wpattern:'none',wopa:.3,
-  mouth:'small',tail:'none',fuzz:0,glow:0,eyeN:2,eyeVar:0,eyeGlow:0,clawC:'',antC:'',underC:'',legCols:[],legN:3,antN:2,horns:0,spikes:0,shift:'none',shiftSp:.25,shiftC:'#3a7bd5',shiftOn:'all',hab:'studio',sup:'ground',tod:'day',body3:''};
+  mouth:'small',tail:'none',fuzz:0,glow:0,eyeN:2,eyeVar:0,eyeGlow:0,clawC:'',antC:'',underC:'',legCols:[],legN:3,antN:2,horns:0,spikes:0,shift:'none',shiftSp:.25,shiftC:'#3a7bd5',shiftOn:'all',hab:'studio',sup:'ground',tod:'day',body3:'',bodyS:'normal',legS:'insect'};
 const P={
  beetle:{head:.26,thL:.42,thW:.62,thH:.42,abL:1,abW:.74,abH:.56,taper:.25,body:'#0f6b4f',wingC:'#0f6b4f',wing2:'#083a2b',finish:'metallic',ant:'clubbed',antL:.35,legL:.75,legT:1.2},
  ladybug:{head:.2,thL:.3,thW:.6,thH:.4,abL:.8,abW:.86,abH:.7,taper:.05,body:'#141414',thC:'#141414',headC:'#141414',wingC:'#d81e1e',wing2:'#0c0c0c',wpattern:'spots',ant:'clubbed',antL:.22,legL:.55},
@@ -2247,9 +2255,9 @@ const P={
  bug:{head:.2,thL:.4,thW:.7,thH:.3,abL:.8,abW:.74,abH:.34,taper:.3,body:'#4f7a2a',wingC:'#5c8a30',wing2:'#3a5c1c',finish:'matte',legC:'#3a5c1c',antL:.55,legL:.7,legT:.8,mouth:'needle'},
  earwig:{head:.26,thL:.4,thW:.3,thH:.2,abL:1.2,abW:.3,abH:.2,taper:.1,body:'#5a2d16',legC:'#b8863a',wings:'none',antL:.7,legL:.55,legT:.8,tail:'pincers'},
  stick:{head:.16,thL:1.2,thW:.09,thH:.09,abL:1.6,abW:.08,abH:.08,taper:.1,body:'#7a6238',finish:'matte',legC:'#6a5430',wings:'none',antL:.9,legL:1.4,legT:.45,mouth:'none',eye:.05},
- spider:{head:.2,thL:.62,thW:.56,thH:.34,abL:.95,abW:.86,abH:.7,taper:.1,waist:1,body:'#4a3524',body2:'#21160e',thC:'#3a2a1c',headC:'#3a2a1c',pattern:'spots',finish:'matte',fuzz:.35,eyeN:8,eye:.05,eyeC:'#0c0c0c',antN:0,legN:4,legL:1.05,legT:1.05,legC:'#3a2a1c',wings:'none',mouth:'small'},
- scorpion:{head:.16,thL:.6,thW:.56,thH:.2,abL:1.15,abW:.6,abH:.22,taper:.3,body:'#b8863a',body2:'#7a5222',finish:'glossy',eyeN:2,eye:.04,eyeC:'#111111',antN:0,legN:4,legL:.85,legT:.85,legC:'#a8782f',wings:'none',mouth:'chelae',tail:'scorp'},
- caterpillar:{head:.32,thL:.4,thW:.4,thH:.4,abL:2.3,abW:.42,abH:.4,taper:.05,body:'#7ab33a',body2:'#e8e04a',pattern:'bands',finish:'matte',eyeN:2,eye:.035,eyeC:'#111111',ant:'short',antL:.08,legN:3,legL:.32,legT:.9,legC:'#2a3a1a',wings:'none',mouth:'small'}
+ spider:{head:.2,thL:.62,thW:.56,thH:.34,abL:.95,abW:.86,abH:.7,taper:.1,waist:1,body:'#4a3524',body2:'#21160e',thC:'#3a2a1c',headC:'#3a2a1c',pattern:'spots',finish:'matte',fuzz:.35,eyeN:8,eye:.05,eyeC:'#0c0c0c',antN:0,legN:4,legL:1.05,legT:1.05,legC:'#3a2a1c',wings:'none',mouth:'small',legS:'spider'},
+ scorpion:{head:.16,thL:.6,thW:.56,thH:.2,abL:1.15,abW:.6,abH:.22,taper:.3,body:'#b8863a',body2:'#7a5222',finish:'glossy',eyeN:2,eye:.04,eyeC:'#111111',antN:0,legN:4,legL:.85,legT:.85,legC:'#a8782f',wings:'none',mouth:'chelae',tail:'scorp',legS:'scorpion'},
+ caterpillar:{head:.32,thL:.4,thW:.4,thH:.4,abL:2.3,abW:.42,abH:.4,taper:.05,body:'#7ab33a',body2:'#e8e04a',pattern:'bands',finish:'matte',eyeN:2,eye:.035,eyeC:'#111111',ant:'short',antL:.08,legN:3,legL:.32,legT:.9,legC:'#2a3a1a',wings:'none',mouth:'small',bodyS:'larva'}
 };
 const ORD=[['caterpillar','Chenille','Caterpillar',/chenille|caterpillar|larve de papillon/],['moth','Papillon de nuit','Moth',/papillon de nuit|\bmoth|sphinx|phalene|bombyx/],['butterfly','Papillon','Butterfly',/papillon|butterfl|monarque|monarch|machaon|swallowtail|\bmorpho\b/],
  ['dragonfly','Libellule','Dragonfly',/libellule|dragonfl|demoiselle|damselfl/],['bumblebee','Bourdon','Bumblebee',/bourdon|bumble/],['bee','Abeille','Bee',/abeille|\bbees?\b|honeybee/],
@@ -2262,17 +2270,23 @@ const ORD=[['caterpillar','Chenille','Caterpillar',/chenille|caterpillar|larve d
  ['beetle','Coléoptère','Beetle',/scarabee|beetle|coleopter|hanneton|bousier|carabe|longicorne|charancon|weevil|scarab/],
  ['spider','Araignée','Spider',/araignee|\bspiders?\b|tarentule|tarantula|mygale/]];
 const LAB={fr:{},en:{}};ORD.forEach(o=>{LAB.fr[o[0]]=o[1];LAB.en[o[0]]=o[2]});
-const olab=o=>LAB[lang][o]||LAB.fr[o], nm=s=>s.name||olab(s.order);
+const olab=o=>LAB[lang][o]||LAB.fr[o], nm=s=>s.name||(s.parts&&Object.keys(s.parts).length?tr('hybName',{t:lang==='en'?olab(s.order).toLowerCase():olab(s.order)}):olab(s.order));
+/* Atelier d'assemblage : chaque partie peut venir d'une autre créature */
+const PARTS={head:['head','eyeN','eye','eyeVar','eyeC','ant','antN','antL','mouth','horns'],eyes:['eyeN','eye','eyeVar','eyeC'],antennae:['ant','antN','antL'],mouth:['mouth'],
+  thorax:['thL','thW','thH'],abdomen:['abL','abW','abH','taper','waist','bodyS','glow'],legs:['legN','legL','legT','jump','raptor','legS'],wings:['wings','wshape','pairs','span','wopa','wingC','wing2','wpattern'],tail:['tail']};
+function applyPart(s,part,src){const p=preset(src);for(const k of PARTS[part])s[k]=Array.isArray(p[k])?p[k].slice():p[k];
+  s.parts=Object.assign({},s.parts);if(src===s.order)delete s.parts[part];else s.parts[part]=src;
+  if(part==='head')for(const k of ['eyes','antennae','mouth'])delete s.parts[k]}
 const ENUM={finish:{matte:1,glossy:1,metallic:1,iridescent:1},pattern:{none:1,stripes:1,bands:1,spots:1},wpattern:{none:1,veins:1,eyespots:1,bands:1,spots:1,stripes:1},
  ant:{filiform:1,clubbed:1,feathery:1,elbowed:1,short:1},wings:{none:1,elytra:1,membranous:1,scaled:1},wshape:{rounded:1,pointed:1,tailed:1,dragon:1,bee:1},
  mouth:{none:1,small:1,large:1,proboscis:1,needle:1,chelae:1},tail:{none:1,stinger:1,cerci:1,pincers:1,filaments:1,scorp:1},shift:{none:1,rainbow:1,pulse:1,chameleon:1},shiftOn:{all:1,body:1,wings:1},
- hab:{studio:1,savanna:1,rainforest:1,boreal:1,deciduous:1,prairie:1,desert:1,wetland:1,tundra:1},sup:{ground:1,leaf:1,flower:1,branch:1,rock:1,water:1,air:1},tod:{day:1,dusk:1,night:1}};
+ hab:{studio:1,savanna:1,rainforest:1,boreal:1,deciduous:1,prairie:1,desert:1,wetland:1,tundra:1},sup:{ground:1,leaf:1,flower:1,branch:1,rock:1,water:1,air:1},tod:{day:1,dusk:1,night:1},bodyS:{normal:1,larva:1},legS:{insect:1,spider:1,scorpion:1}};
 const HABSUP={savanna:'ground',rainforest:'leaf',boreal:'branch',deciduous:'leaf',prairie:'flower',desert:'rock',wetland:'water',tundra:'rock'};
 const NUM={mm:[0,300],head:[.14,.45],thL:[.25,1.4],thW:[.08,.8],thH:[.08,.65],abL:[.4,2.4],abW:[.08,1],abH:[.08,.8],taper:[0,.8],waist:[0,1],eye:[.04,.24],
  antL:[.05,1.4],legL:[.3,1.8],legT:[.35,1.6],jump:[0,1],raptor:[0,1],pairs:[1,2],span:[.5,2.6],wopa:[.1,.9],fuzz:[0,1],glow:[0,1],eyeN:[1,12],eyeVar:[0,1],eyeGlow:[0,1],legN:[1,6],antN:[0,4],horns:[0,3],spikes:[0,12],shiftSp:[.05,1.5]};
 const COLK=['body','body2','thC','headC','eyeC','legC','wingC','wing2','clawC','antC','underC','shiftC','body3'], OPTC=['thC','headC','clawC','antC','underC','body3'];
 const HEX=/^#[0-9a-f]{6}$/i;
-const preset=o=>Object.assign({},BASE,P[o]||P.beetle,{order:P[o]?o:'beetle'});
+const preset=o=>Object.assign({},BASE,P[o]||P.beetle,{order:P[o]?o:'beetle',parts:{}});
 /* Rend sûre toute fiche venue de Claude, d'une sauvegarde, du stockage local ou de l'analyse */
 function clean(o,from){
   o=o&&typeof o==='object'?o:{};
@@ -2288,6 +2302,7 @@ function clean(o,from){
   const n=String(o.name||'').replace(/\s+/g,' ').trim().slice(0,48);
   s.name=Object.values(LAB.fr).includes(n)||Object.values(LAB.en).includes(n)?'':n;      /* nom par défaut : il suit la langue */
   s.seed=isFinite(+o.seed)?(+o.seed>>>0):1;
+  s.parts={};if(o.parts&&typeof o.parts==='object')for(const k in PARTS)if(P[o.parts[k]]&&o.parts[k]!==s.order)s.parts[k]=o.parts[k];
   s.src=from||(o.src==='claude'?'claude':'local');
   return s;
 }
@@ -2319,7 +2334,21 @@ const vivid=h=>{const [r,g,b]=rgb(h).map(v=>v/255),mx=Math.max(r,g,b),mn=Math.mi
   const hu=mx===r?((g-b)/d+6)%6:mx===g?(b-r)/d+2:(r-g)/d+4,l=clamp((mx+mn)/2,.45,.55),c=1-Math.abs(2*l-1),x=c*(1-Math.abs(hu%2-1)),m=l-c/2;
   return'#'+[[c,x,0],[x,c,0],[0,c,x],[0,x,c],[x,0,c],[c,0,x]][Math.floor(hu)%6].map(v=>Math.round((v+m)*255).toString(16).padStart(2,'0')).join('')};
 function parseLocal(text){
-  const t=norm(text), hit=ORD.find(o=>o[3].test(t)), s=preset(hit?hit[0]:'beetle'), pre=P[s.order];
+  const t=norm(text);
+  /* Parties empruntées : on les repère d'abord, puis on les retire du texte pour trouver le type de base */
+  const PWD=[['head',/\btetes?\b|\bheads?\b/g],['eyes',/\byeux\b|\beyes\b/g],['antennae',/\bantennes\b|\bantennae\b/g],['mouth',/\bpinces\b|\bmandibules\b|\bmachoires\b|\bpincers\b|\bmandibles\b|\bjaws\b|\bclaws\b/g],
+    ['thorax',/\bthorax\b/g],['abdomen',/\babdomen\b/g],['body',/\bcorps\b|\bbody\b/g],['legs',/\bpattes\b|\blegs\b/g],['wings',/\bailes\b|\bwings\b/g],['tail',/\bqueue\b|\bdard\b|\btail\b|\bstinger\b/g]];
+  const got={};let tBase=t;
+  const who=str=>{let best=null;for(const o of ORD){const m=o[3].exec(str);if(m&&(!best||m.index<best[1].index))best=[o[0],m]}return best};   /* la créature nommée juste après */
+  for(const [part,re] of PWD)for(const m of t.matchAll(re)){if(got[part])break;const a=m.index,b=a+m[0].length;
+    const af=t.slice(b,b+44),pre=af.match(/^\s+(?:d'|de\s|du\s|des\s|of\s(?:a\s|an\s|the\s)?|like\s(?:a\s|an\s|the\s)?)(?:(?:un|une|la|le|l')\s*)?/);
+    let src=null,lo=a,hi=b;
+    if(pre){const rest=af.slice(pre[0].length),w=who(rest);if(w&&w[1].index<=1){src=w[0];hi=b+pre[0].length+w[1].index+w[1][0].length}}
+    if(!src){const bf=t.slice(Math.max(0,a-32),a);for(const o of ORD){const mm=bf.match(new RegExp('(?:'+o[3].source+')\\w*(?:\'s|-like)?\\s*$'));if(mm){src=o[0];lo=a-(bf.length-mm.index);break}}}
+    if(src){got[part]=src;tBase=tBase.slice(0,lo)+' '.repeat(hi-lo)+tBase.slice(hi)}}
+  const hit=ORD.find(o=>o[3].test(tBase)),base=hit?hit[0]:(got.body||got.abdomen||got.thorax||'beetle'),s=preset(base),pre=P[s.order];
+  for(const part of ['body','thorax','abdomen','head','eyes','antennae','mouth','legs','wings','tail'])if(got[part]){if(part==='body'){applyPart(s,'thorax',got.body);applyPart(s,'abdomen',got.body)}else applyPart(s,part,got[part])}
+  const borrowed=Object.keys(got).length>0;
   const cuts=[...t.matchAll(/[.!?;\n]+(?=\s|$)/g)].map(m=>m.index), sn=p=>{let n=0;for(const c of cuts)if(c<p)n++;return n};
   /* 1. Mots de couleur, avec leurs nuances : foncé, pâle, vif, fluo */
   const cols=[];
@@ -2401,7 +2430,7 @@ function parseLocal(text){
   if(/sauteu|jumping|leaping/.test(t))s.jump=1;
   if(/ravisseu|raptorial|grasping/.test(t))s.raptor=1;
   if(/\btrompe\b|proboscis/.test(t))s.mouth='proboscis';else if(/\brostre\b|piercing|needle-like/.test(t))s.mouth='needle';
-  if(/\bpinces?\b|pincers|forceps/.test(t)&&!/mandibul|\bjaws?\b/.test(t))s.tail='pincers';else if(/cerques?|\bcerci\b/.test(t))s.tail='cerci';else if(/\bfilaments?\b|long tail|longue queue/.test(t))s.tail='filaments';
+  if(/\bpinces?\b|pincers|forceps/.test(t)&&!s.parts.mouth&&!s.parts.tail&&!/mandibul|\bjaws?\b/.test(t))s.tail='pincers';else if(/cerques?|\bcerci\b/.test(t))s.tail='cerci';else if(/\bfilaments?\b|long tail|longue queue/.test(t))s.tail='filaments';
   if(/plumeu|feathery|plumose/.test(t))s.ant='feathery';else if(/en massue|clubbed|club-tipped/.test(t))s.ant='clubbed';else if(/coudee|elbowed/.test(t))s.ant='elbowed';
   if(/poilu|velu|duvet|fourrure|fuzzy|furry|hairy|fluffy/.test(t))s.fuzz=1;
   if(/longues? antennes|antennes? (tres )?longues?|long antenna/.test(t))s.antL*=1.7;
@@ -2410,7 +2439,7 @@ function parseLocal(text){
   if(/(thick|stout|sturdy|chunky|robust)[^.;]{0,24}\blegs\b|\b(grosses|epaisses|robustes|puissantes) pattes|pattes[^.;,]{0,16}(epaisses|robustes|massives|trapues)/.test(t))s.legT*=1.45;
   if(/(thin|spindly|delicate)[^.;]{0,24}\blegs\b|\b(fines|greles) pattes|pattes[^.;,]{0,16}(fines|greles|minces)/.test(t))s.legT*=.7;
   if(/(grandes?|enormes?|puissantes?) mandibules|mandibules? (enormes|grandes|puissantes)|(large|huge|big) (mandibles|jaws)/.test(t))s.mouth='large';
-  if(/\bdard\b|aiguillon|\bsting/.test(t))s.tail='stinger';
+  if(/\bdard\b|aiguillon|\bsting/.test(t)&&!s.parts.tail&&s.tail!=='scorp')s.tail='stinger';
   if(/sans ailes|wingless|aptere|no wings/.test(t))s.wings='none';
   if(/(gros|grands|enormes|immenses) yeux|yeux (enormes|globuleux|immenses)|(big|large|huge|bulging) (\w+ )?eyes/.test(t))s.eye*=1.2;
   if(/trapu|dodu|\brond|stocky|round|plump|chubby|compact|heavy-bodied|heavyset|massi[fv]|costaud/.test(t)){s.abW*=1.15;s.thW*=1.1}
@@ -2441,7 +2470,7 @@ function parseLocal(text){
   /* Le scorpion garde sa queue recourbée et ses pinces, même si le texte parle de dard ou de pinces */
   if(s.order==='scorpion'){if(s.tail!=='filaments')s.tail='scorp';if(s.mouth==='small'||s.mouth==='large')s.mouth='chelae'}
   s.seed=hash(text);
-  const out=clean(s,'local');out.known=!!hit;return out;
+  const out=clean(s,'local');out.known=!!hit||borrowed;return out;
 }
 const PROMPT=`Tu convertis la description d'un insecte (en français ou en anglais) en paramètres pour un générateur 3D procédural.
 Réponds uniquement avec un objet JSON, sans texte autour. Si la description nomme une espèce réelle, sers-toi de ce que tu sais de son apparence.
@@ -2457,6 +2486,7 @@ Champs :
 - ant : filiform, clubbed, feathery, elbowed, short. antL 0.05 à 1.4. legL 0.3 à 1.8. legT (épaisseur) 0.35 à 1.6. jump : 1 si pattes sauteuses. raptor : 1 si pattes ravisseuses.
 - mouth : none, small, large (grandes mandibules), proboscis, needle, chelae (grandes pinces de scorpion). tail peut aussi valoir scorp (queue de scorpion recourbée). horns : nombre de cornes de 0 à 3. spikes : nombre d'épines sur le dos de 0 à 12. legN : nombre de PAIRES de pattes de 1 à 6 (3 pour un insecte normal). antN : nombre d'antennes de 0 à 4.
 - Couleur qui change avec le temps : shift (none, rainbow, pulse, chameleon), shiftSp (vitesse, tours par seconde, 0.05 à 1.5), shiftC ("#rrggbb", couleur visée en mode chameleon), shiftOn (all, body, wings).
+- Créature hybride (ex. « tête de mante, ailes de papillon, queue de scorpion ») : donne à chaque partie les valeurs de l'animal d'origine et ajoute parts, un objet {partie: type} avec les parties head, eyes, antennae, mouth, thorax, abdomen, legs, wings, tail. bodyS : normal ou larva (corps en anneaux de chenille). legS : insect, spider ou scorpion (pattes d'arachnide).
 - Milieu de vie si le texte en parle : hab (studio, savanna, rainforest, boreal, deciduous, prairie, desert, wetland, tundra; studio par défaut), sup, ce sur quoi l'insecte se tient (ground, leaf, flower, branch, rock, water, air pour en vol), tod (day, dusk, night). tail : none, stinger, cerci, pincers, filaments. glow : 1 si l'abdomen est lumineux.
 - eyeN : nombre d'yeux de 1 à 12 (2 par défaut; au-delà, ils forment une couronne autour de la tête). eyeVar : 1 si les yeux sont de tailles variées. eyeGlow : 1 si les yeux sont fluo ou lumineux.
 - legCols : tableau de 2 à 6 couleurs "#rrggbb" si les pattes sont multicolores (une couleur par segment, de la hanche vers la griffe). clawC (griffes), antC (antennes), underC (dessous du corps) : couleurs facultatives.
@@ -2470,7 +2500,7 @@ const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;r
 const safeName=n=>(norm(n).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'insecte').slice(0,40);
 
 const calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-const S={og:new Set(['gShape']),spec:null,open:1,openK:1,flap:false,spin:!calm,bg:'vitrine',zoom:1,th:.75,ph:1.05,list:[],cur:-1,user:null};
+const S={og:new Set(['gParts']),spec:null,open:1,openK:1,flap:false,spin:!calm,bg:'vitrine',zoom:1,th:.75,ph:1.05,list:[],cur:-1,user:null};
 let three=null;
 
 if(!T){$('#err').hidden=false}else try{three=initThree()}catch(e){console.error(e);$('#err').hidden=false}
@@ -2622,7 +2652,7 @@ function initThree(){
     const mTh=mat(thC,fin),mHead=mat(headC,fin),mLeg=mat(s.legC,'glossy'),mDark=mat(mix(headC,'#000000',.45),'glossy');
     const zH=s.thL/2+h*.32,zA=-(s.thL/2+s.abL/2-.12*s.abL*(1-s.waist)+.06*s.waist),zT=zA-s.abL/2,yA=-s.thH*.04;
     /* Corps */
-    const larva=s.order==='caterpillar',arach=s.order==='spider'||s.order==='scorpion';
+    const larva=s.bodyS==='larva',arach=s.legS!=='insect';
     if(!larva)ell(g,s.thW/2,s.thH/2,s.thL/2,mTh,0,0,0);
     ell(g,h*.52,h*.46,h*.48,mHead,0,-s.thH*.04,zH);
     const ag=new T.SphereGeometry(1,48,32).rotateX(Math.PI/2),ap=ag.attributes.position;
@@ -2698,7 +2728,7 @@ function initThree(){
       if(s.mouth==='small'){const c=new T.Mesh(new T.ConeGeometry(h*.07,h*.34,8),mDark);c.position.set(h*.13,-s.thH*.04-h*.16,zH+h*.5);c.quaternion.setFromUnitVectors(Y,V(-.4,-.15,1).normalize());G.add(c)}
       if(s.mouth==='large'){const y0=-s.thH*.04;tube(G,[V(h*.2,y0-h*.05,zH+h*.3),V(h*.66,y0,zH+h*1),V(h*.64,y0+.04,zH+h*1.7),V(h*.2,y0+.05,zH+h*2.2)],h*.12,h*.03,mDark);
         const c=new T.Mesh(new T.ConeGeometry(h*.06,h*.3,8),mDark);c.position.set(h*.5,y0+.02,zH+h*1.35);c.rotation.z=Math.PI/2;G.add(c)}
-      if(s.mouth==='chelae'){const c=s.thW*1.15,y0=-s.thH*.05,a=V(s.thW*.32,y0,s.thL*.42),b=V(c*.95,y0+.04,s.thL*.5+c*.35),w=V(c*.62,y0+.06,s.thL*.5+c*.9),mC=mat(mix(s.body,'#000000',.12),fin);
+      if(s.mouth==='chelae'){const c=Math.max(s.thW,.5)*1.15,y0=-s.thH*.05,z0=arach?s.thL*.42:zH,a=V(arach?s.thW*.32:h*.25,y0,z0),b=V(c*.95,y0+.04,z0+.08+c*.35),w=V(c*.62,y0+.06,z0+.08+c*.9),mC=mat(mix(s.body,'#000000',.12),fin);
         seg(G,a,b,c*.08,c*.07,mC);seg(G,b,w,c*.07,c*.07,mC);
         const hand=new T.Mesh(new T.SphereGeometry(1,24,16),mC);hand.scale.set(c*.2,c*.14,c*.32);hand.position.copy(w).add(V(0,0,c*.22));hand.castShadow=true;G.add(hand);
         const tip=hand.position.clone().add(V(0,0,c*.3));
@@ -2712,7 +2742,7 @@ function initThree(){
           limb(G,hip,p1,r*1.3,r*1.3,0,1);limb(G,p1,p2,r*2.1,r*1.5,1,2);limb(G,p2,p3,r*1.1,r*.4,3,1);claws(G,p3,V(0,0,1),r*.6);
           for(let k=1;k<6;k++){const q=p1.clone().lerp(p2,k/6),c=new T.Mesh(new T.ConeGeometry(r*.5,r*3.4,5),legM?legM[1]:mLeg);c.position.copy(q).add(V(0,-r*.6,r*2.2));c.rotation.x=1.9;G.add(c)}continue}
         const jump=i===nL-1&&s.jump,L=s.legL*(arach?lerp(1.08,.98,u):lerp(.85,1.15,u))*(jump?1.5:1);if(jump)a=-1.2;
-        const d=V(Math.cos(a),0,Math.sin(a)),knee=hip.clone().addScaledVector(d,L*(jump?.34:arach?.36:.46));knee.y=hip.y+L*(jump?.78:arach?(s.order==='spider'?.42:.26):.16);
+        const d=V(Math.cos(a),0,Math.sin(a)),knee=hip.clone().addScaledVector(d,L*(jump?.34:arach?.36:.46));knee.y=hip.y+L*(jump?.78:arach?(s.legS==='spider'?.42:.26):.16);
         const foot=hip.clone().addScaledVector(d,L*(jump?.6:arach?1.02:.84));foot.y=yG+r*.6;const toe=foot.clone().addScaledVector(d,L*.16);
         limb(G,hip,knee,r*(jump?2.8:1.3),r*(jump?1.1:1),0,2);limb(G,knee,foot,r*.9,r*.55,2,2);limb(G,foot,toe,r*.5,r*.32,4,1);claws(G,toe,d,r);
       }
@@ -3001,6 +3031,8 @@ function initThree(){
 
 /* ---------- Interface ---------- */
 function setStage(){const [a,b]=$('#fmt').value.split('/').map(Number);$('#fig').style.setProperty('--ar',a+'/'+b);$('#fig').style.setProperty('--arn',a/b)}
+function partLabel(k,v){const p=TXT[lang].pn[k],c=olab(v);
+  if(lang==='en')return c+' '+p;const lc=c[0].toLowerCase()+c.slice(1);return p+(/^[aeiouyéèêh]/i.test(lc)?" d'":' de ')+lc}
 function drawTag(){
   const s=S.spec,tag=$('#tag');tag.textContent='';if(!s)return;
   const b=document.createElement('b');b.textContent=nm(s);tag.append(b);
@@ -3008,6 +3040,7 @@ function drawTag(){
   const rows=[[tr('tType'),olab(s.order)],[tr('tFinish'),TXT[lang].e.finish[s.finish]],[tr('tSize'),s.mm?(lang==='fr'?mm.replace('.',','):mm):tr('tNoSize')],[tr('tAnalysis'),s.src==='claude'?'Claude':tr('tKw')]];
   if(s.hab!=='studio'||s.sup!=='ground'){const e=TXT[lang].e,sp=e.sup[s.sup],hb=s.hab!=='studio'?e.hab[s.hab]:'';rows.push([tr('tHab'),hb?hb+(s.sup!=='ground'?', '+sp[0].toLowerCase()+sp.slice(1):''):sp])}
   if(s.tod!=='day')rows.push([tr('tTod'),TXT[lang].e.tod[s.tod]]);
+  {const ps=Object.entries(s.parts||{});if(ps.length)rows.push([tr('tParts'),ps.map(([k,v])=>partLabel(k,v)).join(', ')])}
   {const cls={spider:'tArach',scorpion:'tArach',caterpillar:'tLarva'}[s.order];if(cls)rows.push([tr('tGroup'),tr(cls)])}
   if(S.user)rows.push([tr('tBy'),S.user.id]);
   for(const [k,v] of rows){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;dl.append(dt,dd)}
@@ -3033,6 +3066,7 @@ $('#sup').addEventListener('change',e=>{const v=e.target.value;S.spec.sup=v;
   if(v==='air'&&S.spec.wings!=='none'){S.open=1;S.flap=true;$('#tOpen').setAttribute('aria-pressed',true);$('#tFlap').setAttribute('aria-pressed',true)}sceneChanged()});
 $('#tod').addEventListener('change',e=>{S.spec.tod=e.target.value;sceneChanged()});
 const GROUPS=[
+ ['gParts',[['head','part'],['eyes','part'],['antennae','part'],['mouth','part'],['thorax','part'],['abdomen','part'],['legs','part'],['wings','part'],['tail','part']]],
  ['gShape',[['name','text'],['order','sel'],['finish','sel'],['head','num'],['thL','num'],['thW','num'],['abL','num'],['abW','num'],['abH','num'],['taper','num'],['waist','num'],['fuzz','num']]],
  ['gHead',[['eyeN','int'],['eye','num'],['eyeVar','chk'],['eyeGlow','chk'],['antN','int'],['ant','sel'],['antL','num'],['mouth','sel'],['horns','int']]],
  ['gLegs',[['legN','int'],['legL','num'],['legT','num'],['jump','chk'],['raptor','chk'],['legMulti','chk']]],
@@ -3072,10 +3106,16 @@ function drawCtl(focus){
   for(const [gk,items] of GROUPS){
     const d=document.createElement('details'),sm=document.createElement('summary'),grid=document.createElement('div');
     d.className='grp';d.open=S.og.has(gk);d.addEventListener('toggle',()=>{d.open?S.og.add(gk):S.og.delete(gk)});
-    sm.textContent=tr(gk);grid.className='ctl';d.append(sm,grid);
+    sm.textContent=tr(gk);grid.className='ctl';d.append(sm);if(gk==='gParts'){const n=document.createElement('p');n.className='st note hintc';n.textContent=tr('partsHint');d.append(n)}d.append(grid);
     for(const [k,type] of items){
       if(!vis(k,s))continue;
       const l=document.createElement('label'),cap=document.createElement('span');cap.textContent=TXT[lang].c[k];l.append(cap);let el,out=null;
+      if(type==='part'){el=document.createElement('select');cap.textContent=TXT[lang].pt[k];
+        const o0=document.createElement('option');o0.value='';o0.textContent=tr('pBase',{t:olab(s.order)});el.append(o0);
+        for(const v in LAB[lang]){if(v===s.order)continue;const o=document.createElement('option');o.value=v;o.textContent=LAB[lang][v];el.append(o)}
+        el.value=(s.parts&&s.parts[k])||'';el.id='p_'+k;
+        el.addEventListener('change',()=>{applyPart(S.spec,k,el.value||S.spec.order);S.spec=clean(S.spec,S.spec.src);commit(true);drawCtl('p_'+k)});
+        l.append(el);grid.append(l);continue}
       if(type==='sel'){el=document.createElement('select');
         const opts=k==='order'?LAB[lang]:TXT[lang].e[k],keys=k==='wshape'?WSH[s.wings]:Object.keys(opts);
         for(const v of keys){const o=document.createElement('option');o.value=v;o.textContent=opts[v];el.append(o)}el.value=s[k]}
@@ -3101,7 +3141,7 @@ function drawCtl(focus){
     }
     box.append(d);
   }
-  const f=focus&&document.getElementById('c_'+focus);if(f)f.focus();
+  const f=focus&&(document.getElementById(focus)||document.getElementById('c_'+focus));if(f)f.focus();
 }
 /* Mutation au hasard : garde le type et le nom, change tout le reste */
 const hsl=(h,sa,l)=>{const c=(1-Math.abs(2*l-1))*sa,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2,v=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];
@@ -3240,7 +3280,9 @@ const EX=[
  {fr:['Scorpion',"Un scorpion jaune sable aux grandes pinces, avec une queue recourbée terminée par un dard, dans le désert."],
   en:['Scorpion','A sandy yellow scorpion with large pincers and a curved tail ending in a stinger, in the desert.']},
  {fr:['Chenille','Une chenille du monarque rayée de blanc, de noir et de jaune, sur une feuille.'],
-  en:['Caterpillar','A monarch caterpillar striped white, black and yellow, on a leaf.']}];
+  en:['Caterpillar','A monarch caterpillar striped white, black and yellow, on a leaf.']},
+ {fr:['Créature hybride',"Une créature verte avec une tête de mante, des ailes de papillon bleues, des pattes d'araignée et une queue de scorpion."],
+  en:['Hybrid creature','A green creature with a mantis head, blue butterfly wings, spider legs and a scorpion tail.']}];
 function drawEx(){const box=$('#ex');box.textContent=tr('ex');
   for(const e of EX){const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=e[lang][0];b.onclick=()=>generate([e[lang][1]]);box.append(b)}}
 function startGuest(){const x=EX[0][lang][1],sp=parseLocal(x);$('#txt').value=x;S.list=[{spec:sp,text:x,ex:true}];S.cur=0;show(sp);drawColl();say(st,'stExample')}
