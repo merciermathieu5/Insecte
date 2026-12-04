@@ -101,6 +101,20 @@ textarea{width:100%;min-height:150px;margin-top:8px;resize:vertical;border-radiu
 .chead h2{margin:0}
 .hintc{margin:6px 0 10px}
 .modes{margin:12px 0 4px}
+.atel{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.atop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:12px}
+.atitle{font:600 19px/1.2 Fraunces,Georgia,serif}
+.atabs{display:flex;flex-wrap:wrap;gap:6px}
+.atab{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);cursor:pointer}
+.atab[aria-selected=true]{background:var(--ink);color:#0b2326;border-color:var(--ink)}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.acard{display:grid;justify-items:center;gap:6px;padding:8px 6px 10px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;touch-action:none;font-size:13px;line-height:1.25;text-align:center}
+.acard img{width:88px;height:88px;border-radius:8px;background:#164146;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.acard{user-select:none;-webkit-user-select:none}
+.acard:hover{border-color:var(--mut)}
+.acard[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.ahint{margin:12px 0 0}
+.fig.arm canvas{cursor:copy}
 .kh{font:600 17px/1.2 Fraunces,Georgia,serif;margin:18px 0 8px}
 .klib{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
 .kcat{font-size:13px;color:var(--mut);min-width:5.5em}
@@ -174,6 +188,7 @@ footer{padding:8px max(4vw,16px) 36px;color:var(--mut);font-size:14px;max-width:
       <button class="tg" id="tFlap" type="button" aria-pressed="false" data-t="flap"></button>
       <button class="tg" id="tSpin" type="button" aria-pressed="true" data-t="spin"></button>
       <button class="tg" id="bView" type="button" data-t="view"></button>
+      <button class="tg" id="bKit" type="button" aria-pressed="false" data-t="mKit"></button>
       <span class="sw" id="swRow" role="group" data-ta="bg"><span data-t="bg"></span>
         <button type="button" data-bg="vitrine" data-tt="bgV" data-ta="bgV" style="background:radial-gradient(#3b7f7a,#0a2224)"></button>
         <button type="button" data-bg="planche" data-tt="bgP" data-ta="bgP" style="background:radial-gradient(#fffaf0,#d9cfb8)"></button>
@@ -181,6 +196,7 @@ footer{padding:8px max(4vw,16px) 36px;color:var(--mut);font-size:14px;max-width:
         <button type="button" data-bg="alpha" data-tt="bgA" data-ta="bgA" style="background:repeating-conic-gradient(#cfd8d6 0 25%,#fff 0 50%) 0 0/14px 14px"></button>
       </span>
     </div>
+    <div class="atel" id="atel" hidden></div>
     <div class="scn">
       <label><span data-t="hab"></span><select id="hab"></select></label>
       <label><span data-t="sup"></span><select id="sup"></select></label>
@@ -2164,13 +2180,15 @@ const TXT={fr:{
  sHost:"Cette application ne peut pas enregistrer de fichiers. Ouvre la page dans un navigateur.",sUnavail:"Le téléchargement n'est pas disponible dans cette vue.",sSent:"Fichier {f} envoyé dans tes téléchargements.",
  mProc:"Réglages",mKit:"Mode Expert",kType:"Construction libre",kPieces:"Pièces",kName:"Ma créature",
  kStart:"Le mode Expert te laisse construire ta créature pièce par pièce. Pars de ton insecte actuel, décomposé en pièces, ou d'un simple segment de corps.",
- kHint:"Glisse une pièce de la bibliothèque jusque sur ta créature pour la coller à cet endroit, ou clique-la pour qu'elle s'accroche d'elle-même. Dans la scène, glisse une pièce pour la déplacer et glisse dans le vide pour tourner. La symétrie crée la pièce jumelle de l'autre côté.",
+ kHint:"Ajoute des éléments avec l'atelier, sous la scène 3D. Ici, choisis une pièce pour régler sa position, sa taille et ses couleurs. Dans la scène, glisse une pièce pour la déplacer et glisse dans le vide pour tourner.",
  kFrom:"Partir de mon insecte actuel",kZero:"Partir de zéro",kUndo:"Annuler",kAdd:"Ajouter une pièce",kList:"Pièces ({n})",kPick:"Choisis une pièce pour la modifier.",kDup:"Dupliquer",kDel:"Supprimer",
  kBody:"Corps",kHead:"Tête",kLegs:"Pattes",kWings:"Ailes",kExtra:"Détails",
  kc:"Couleur",kc2:"Seconde couleur",kf:"Fini",kpat:"Motif",km:"Symétrie (une de chaque côté)",
  k_x:"Gauche – droite",k_y:"Bas – haut",k_z:"Arrière – avant",k_rx:"Basculer (avant – arrière)",k_ry:"Tourner (gauche – droite)",k_rz:"Incliner (de côté)",k_s:"Taille",k_sx:"Largeur",k_sy:"Hauteur",k_sz:"Longueur",k_k:"Épaisseur",
  kp:{seg:"Segment de corps",head:"Tête",glow:"Lanterne lumineuse",eye:"Œil",antF:"Antenne fine",antC:"Antenne en massue",antP:"Antenne plumeuse",mandible:"Mandibule",proboscis:"Trompe",pincer:"Pince",horn:"Corne",
    leg:"Patte",legJ:"Patte sauteuse",legR:"Patte ravisseuse",wingM:"Aile transparente",wingD:"Aile de libellule",wingB:"Aile de papillon (avant)",wingBh:"Aile de papillon (arrière)",elytron:"Élytre",spike:"Épine",stinger:"Dard",tailS:"Queue de scorpion",cerci:"Cerque"},
+ aTitle:"Atelier de construction",aHint:"Choisis une catégorie, puis un élément. Clique ensuite sur ton insecte à l'endroit voulu pour l'ajouter, ou glisse la miniature directement dessus.",aArmed:"Clique sur ton insecte là où tu veux ajouter : {n}. Tu peux en ajouter plusieurs. Clique encore la miniature (ou Échap) pour arrêter.",
+ ai:{segR:"Segment rond",segL:"Segment allongé",segS:"Abdomen rayé",segP:"Abdomen tacheté",segM:"Segment métallique",headR:"Tête ronde",headL:"Tête allongée",glow:"Lanterne lumineuse",eyeS:"Petit œil",eyeB:"Gros œil composé",eyeY:"Œil jaune",antF:"Antenne fine",antC:"Antenne en massue",antP:"Antenne plumeuse",mand:"Mandibule",mandL:"Grande mandibule",prob:"Trompe",pinc:"Pince de scorpion",horn:"Grande corne",hornS:"Petite corne",legF:"Patte fine",legS:"Patte robuste",legJ:"Patte sauteuse",legR:"Patte ravisseuse",legC:"Patte de mille-pattes",wingM:"Aile transparente",wingD:"Aile de libellule",wingMo:"Aile de monarque",wingMp:"Aile de morpho",wingOc:"Aile à ocelles",wingH:"Aile arrière de papillon",elyL:"Élytre de coccinelle",elyB:"Élytre de scarabée",spike:"Épine",sting:"Dard",tailS:"Queue de scorpion",cerci:"Cerque"},
  tParts:"Assemblage",hybName:"{t} hybride",gParts:"Assembler des parties",pBase:"Du type de base ({t})",
  partsHint:"Choisis de quelle créature vient chaque partie. Tu peux aussi l'écrire dans ta description : « une tête de mante, des ailes de papillon et une queue de scorpion ».",
  pt:{head:"Tête de…",eyes:"Yeux de…",antennae:"Antennes de…",mouth:"Pièces buccales de…",thorax:"Thorax de…",abdomen:"Abdomen de…",legs:"Pattes de…",wings:"Ailes de…",tail:"Queue de…"},
@@ -2220,13 +2238,15 @@ const TXT={fr:{
  sHost:"This app cannot save files. Open the page in a browser.",sUnavail:"Downloads are not available in this view.",sSent:"File {f} sent to your downloads.",
  mProc:"Settings",mKit:"Expert mode",kType:"Free build",kPieces:"Pieces",kName:"My creature",
  kStart:"Expert mode lets you build your creature piece by piece. Start from your current insect, split into pieces, or from a single body segment.",
- kHint:"Drag a piece from the library onto your creature to stick it there, or click it to attach it automatically. In the scene, drag a piece to move it and drag empty space to turn. Symmetry adds the twin piece on the other side.",
+ kHint:"Add elements with the workshop, under the 3D scene. Here, choose a piece to adjust its position, size and colours. In the scene, drag a piece to move it and drag empty space to turn.",
  kFrom:"Start from my current insect",kZero:"Start from scratch",kUndo:"Undo",kAdd:"Add a piece",kList:"Pieces ({n})",kPick:"Choose a piece to edit it.",kDup:"Duplicate",kDel:"Delete",
  kBody:"Body",kHead:"Head",kLegs:"Legs",kWings:"Wings",kExtra:"Details",
  kc:"Colour",kc2:"Second colour",kf:"Finish",kpat:"Pattern",km:"Symmetry (one on each side)",
  k_x:"Left – right",k_y:"Down – up",k_z:"Back – front",k_rx:"Tilt (forward – back)",k_ry:"Turn (left – right)",k_rz:"Lean (sideways)",k_s:"Size",k_sx:"Width",k_sy:"Height",k_sz:"Length",k_k:"Thickness",
  kp:{seg:"Body segment",head:"Head",glow:"Glowing lantern",eye:"Eye",antF:"Thin antenna",antC:"Clubbed antenna",antP:"Feathery antenna",mandible:"Mandible",proboscis:"Proboscis",pincer:"Pincer",horn:"Horn",
    leg:"Leg",legJ:"Jumping leg",legR:"Grasping leg",wingM:"Transparent wing",wingD:"Dragonfly wing",wingB:"Butterfly wing (front)",wingBh:"Butterfly wing (back)",elytron:"Wing cover",spike:"Spike",stinger:"Stinger",tailS:"Scorpion tail",cerci:"Cercus"},
+ aTitle:"Building workshop",aHint:"Choose a category, then an element. Then click your insect where you want to add it, or drag the thumbnail straight onto it.",aArmed:"Click your insect where you want to add: {n}. You can add several. Click the thumbnail again (or Esc) to stop.",
+ ai:{segR:"Round segment",segL:"Long segment",segS:"Striped abdomen",segP:"Spotted abdomen",segM:"Metallic segment",headR:"Round head",headL:"Long head",glow:"Glowing lantern",eyeS:"Small eye",eyeB:"Big compound eye",eyeY:"Yellow eye",antF:"Thin antenna",antC:"Clubbed antenna",antP:"Feathery antenna",mand:"Mandible",mandL:"Large mandible",prob:"Proboscis",pinc:"Scorpion pincer",horn:"Large horn",hornS:"Small horn",legF:"Thin leg",legS:"Sturdy leg",legJ:"Jumping leg",legR:"Grasping leg",legC:"Centipede leg",wingM:"Transparent wing",wingD:"Dragonfly wing",wingMo:"Monarch wing",wingMp:"Morpho wing",wingOc:"Eyespot wing",wingH:"Butterfly hind wing",elyL:"Ladybug wing cover",elyB:"Beetle wing cover",spike:"Spike",sting:"Stinger",tailS:"Scorpion tail",cerci:"Cercus"},
  tParts:"Assembled from",hybName:"Hybrid {t}",gParts:"Assemble parts",pBase:"From the base type ({t})",
  partsHint:"Choose which creature each part comes from. You can also write it in your description: “a mantis head, butterfly wings and a scorpion tail”.",
  pt:{head:"Head from…",eyes:"Eyes from…",antennae:"Antennae from…",mouth:"Mouthparts from…",thorax:"Thorax from…",abdomen:"Abdomen from…",legs:"Legs from…",wings:"Wings from…",tail:"Tail from…"},
@@ -2539,7 +2559,7 @@ const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;r
 const safeName=n=>(norm(n).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'insecte').slice(0,40);
 
 const calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-const S={ksel:-1,khist:[],kstart:false,og:new Set(['gParts']),spec:null,open:1,openK:1,flap:false,spin:!calm,bg:'vitrine',zoom:1,th:.75,ph:1.05,list:[],cur:-1,user:null};
+const S={ksel:-1,khist:[],kstart:false,karm:null,acat:'kBody',og:new Set(['gParts']),spec:null,open:1,openK:1,flap:false,spin:!calm,bg:'vitrine',zoom:1,th:.75,ph:1.05,list:[],cur:-1,user:null};
 let three=null;
 
 if(!T){$('#err').hidden=false}else try{three=initThree()}catch(e){console.error(e);$('#err').hidden=false}
@@ -3162,8 +3182,25 @@ function initThree(){
   cv.addEventListener('pointercancel',endDrag);
   /* Un clic (sans glisser) dans la scène choisit la pièce touchée */
   cv.addEventListener('pointerup',e=>{if(endDrag())return;if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5||!onPick||!root||!S.spec||S.spec.mode!=='kit')return;
-    const h=probe(e.clientX,e.clientY,-99);onPick(h?h.pi:-1)});
-  return{build,setBg,setScene,offscreen,cv,scene,bgTex,resize,drawSel,probe,mark,placeAt,setPick:f=>{onPick=f},setDrag:f=>{onDrag=f}};
+    const h=probe(e.clientX,e.clientY,-99);onPick(h?h.pi:-1,h)});
+  /* Miniatures de l'atelier : chaque élément est rendu seul, hors écran, puis copié en image */
+  let TS=null;
+  function thumbs(list,size,cb){
+    if(!TS){const sc=new T.Scene();sc.environment=studioEnv;sc.add(new T.HemisphereLight(0xffffff,0x334444,.7));const d=new T.DirectionalLight(0xfff4e6,1.7);d.position.set(2,4,3);sc.add(d);
+      const d2=new T.DirectionalLight(0xbfe0ff,.7);d2.position.set(-3,1,-2);sc.add(d2);const rt=new T.WebGLRenderTarget(size,size,{samples:4});rt.texture.encoding=T.sRGBEncoding;
+      TS={sc,rt,cam:new T.PerspectiveCamera(30,1,.01,100),buf:new Uint8Array(size*size*4),c:mk(size,size)}}
+    let i=0;const step=()=>{if(i>=list.length)return;if(busy){setTimeout(step,150);return}
+      const p=list[i],saved=wings.slice(),P=kitPiece(p,rng(7));wings.length=0;wings.push(...saved);
+      P.rotation.set(p.rx*RAD,p.ry*RAD,p.rz*RAD,'ZYX');P.scale.set(p.s*p.sx,p.s*p.sy,p.s*p.sz);TS.sc.add(P);P.updateMatrixWorld(true);
+      const sp=new T.Box3().setFromObject(P).getBoundingSphere(new T.Sphere()),c=TS.cam;
+      c.position.copy(sp.center).addScaledVector((p.t.startsWith('wing')?new T.Vector3(.2,1,.45):new T.Vector3(.8,.55,1)).normalize(),sp.radius/Math.sin(15*RAD)*1.02);c.lookAt(sp.center);c.near=sp.radius*.05;c.far=sp.radius*20;c.updateProjectionMatrix();
+      const pt=R.getRenderTarget(),pc=new T.Color(),pa=R.getClearAlpha();R.getClearColor(pc);
+      R.setRenderTarget(TS.rt);R.setClearColor(0x164146,1);R.clear();R.render(TS.sc,c);R.readRenderTargetPixels(TS.rt,0,0,size,size,TS.buf);R.setRenderTarget(pt);R.setClearColor(pc,pa);
+      const x=TS.c.getContext('2d'),im=x.createImageData(size,size);for(let y=0;y<size;y++)im.data.set(TS.buf.subarray((size-1-y)*size*4,(size-y)*size*4),y*size*4);x.putImageData(im,0,0);
+      cb(i,TS.c.toDataURL('image/png'));
+      TS.sc.remove(P);P.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose()}});
+      i++;dirty=true;setTimeout(step,0)};step()}
+  return{thumbs,build,setBg,setScene,offscreen,cv,scene,bgTex,resize,drawSel,probe,mark,placeAt,setPick:f=>{onPick=f},setDrag:f=>{onDrag=f}};
 }
 
 /* ---------- Interface ---------- */
@@ -3383,7 +3420,7 @@ function newPiece(t){
     case 'proboscis':P(0,-ay*.5,az*.9,{s:L*.6});break;
     case 'pincer':P(ax*.8,-ay*.1,az*.6,{s:L*1.2,c:col,m:1});break;
     case 'horn':P(0,ay*.85,az*.4,{s:L*1.4});break;
-    case 'leg':case 'legJ':P(ax*.85,-ay*.45,0,{s:L*2.2,c:dark,c2:'#111111',m:1,ry:t==='legJ'?60:0});break;
+    case 'leg':case 'legJ':P(ax*.85,-ay*.45,0,{s:L*1.8,c:dark,c2:'#111111',m:1,ry:t==='legJ'?60:0});break;
     case 'legR':P(ax*.7,-ay*.4,az*.4,{s:L*1.8,c:dark,c2:'#111111',m:1});break;
     case 'wingM':case 'wingD':P(ax*.5,ay*.85,az*.2,{s:L*3,c:'#e8f0f2',c2:'#2a2018',m:1,rz:12});break;
     case 'wingB':P(ax*.4,ay*.8,az*.3,{s:L*3.2,c:'#f08a1c',c2:'#15100c',pat:'veins',m:1,rz:16,ry:12});break;
@@ -3397,16 +3434,71 @@ function newPiece(t){
   return kitPart(q);
 }
 /* Glisser une pièce de la bibliothèque jusque sur la créature */
-function libDrag(b,t){let st=null,on=false,ghost=null;
+function libDrag(b,label,drop){let st=null,on=false,ghost=null;
   b.addEventListener('pointerdown',e=>{if(e.button>0)return;st=[e.clientX,e.clientY];on=false;try{b.setPointerCapture(e.pointerId)}catch(_){}});
   b.addEventListener('pointermove',e=>{if(!st)return;
-    if(!on){if(Math.hypot(e.clientX-st[0],e.clientY-st[1])<8)return;on=true;ghost=document.createElement('div');ghost.className='ghost';ghost.textContent=TXT[lang].kp[t];document.body.append(ghost)}
+    if(!on){if(Math.hypot(e.clientX-st[0],e.clientY-st[1])<8)return;on=true;ghost=document.createElement('div');ghost.className='ghost';ghost.textContent=label;document.body.append(ghost)}
     ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';const h=three&&three.probe(e.clientX,e.clientY,-99);if(three)three.mark(h);ghost.classList.toggle('ok',!!h)});
   const end=e=>{if(!st)return;const was=on;st=null;on=false;if(ghost){ghost.remove();ghost=null}if(three)three.mark(null);if(!was)return;
     b.dataset.drag='1';setTimeout(()=>{delete b.dataset.drag},0);
     const h=e.type==='pointerup'&&three&&three.probe(e.clientX,e.clientY,-99);if(!h)return;
-    kSnap();S.ksel=S.spec.kit[h.pi]&&['seg','head','glow','elytron'].includes(S.spec.kit[h.pi].t)?h.pi:-1;const p=newPiece(t);three.placeAt(p,h);S.spec.kit.push(p);S.ksel=S.spec.kit.length-1;kChanged(true)};
+    drop(h)};
   b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end)}
+/* ---------- Atelier visuel du mode Expert, sous la scène 3D ---------- */
+const ACAT=[
+ ['kBody',[['segR','seg',{sx:.7,sy:.6,sz:.7}],['segL','seg',{sx:.5,sy:.45,sz:1.2}],['segS','seg',{sx:.6,sy:.55,sz:1,c:'#f2c21b',c2:'#15100a',pat:'stripes',f:'matte'}],['segP','seg',{sx:.7,sy:.6,sz:.9,c:'#4a3524',c2:'#21160e',pat:'spots',f:'matte'}],
+   ['segM','seg',{sx:.6,sy:.5,sz:.9,c:'#0f6b4f',f:'metallic'}],['glow','glow',{sx:.5,sy:.4,sz:.5,c:'#d8ff5a'}]]],
+ ['kHead',[['headR','head',{sx:.5,sy:.45,sz:.48}],['headL','head',{sx:.45,sy:.4,sz:.7}],['eyeS','eye',{c:'#111111'}],['eyeB','eye',{c:'#7a1f14',mul:1.6}],['eyeY','eye',{c:'#f5d21e',mul:1.2}],['antF','antF',{c:'#2a1d14'}],['antC','antC',{c:'#2a1d14'}],['antP','antP',{c:'#6a5438'}],
+   ['mand','mandible',{c:'#2a1d14'}],['mandL','mandible',{c:'#3a1e10',mul:2,k:1.4}],['prob','proboscis',{c:'#2a1d14'}],['pinc','pincer',{c:'#b8863a'}],['horn','horn',{c:'#2a1a12',mul:1.4}],['hornS','horn',{c:'#2a1a12',mul:.7}]]],
+ ['kLegs',[['legF','leg',{c:'#2a2a2a',k:.8}],['legS','leg',{c:'#2a2a2a',k:1.6}],['legJ','legJ',{c:'#5e9a2c'}],['legR','legR',{c:'#6aa832'}],['legC','leg',{c:'#d8a23a',k:.9}]]],
+ ['kWings',[['wingM','wingM',{c:'#e8f0f2',c2:'#3a3020'}],['wingD','wingD',{c:'#e8f0f2',c2:'#2a2018'}],['wingMo','wingB',{c:'#f08a1c',c2:'#15100c',pat:'veins'}],['wingMp','wingB',{c:'#1f6fd0',c2:'#0a0a0a',pat:'none',f:'iridescent'}],
+   ['wingOc','wingB',{c:'#b5382a',c2:'#3a2418',pat:'eyespots'}],['wingH','wingBh',{c:'#f08a1c',c2:'#15100c',pat:'veins'}],['elyL','elytron',{c:'#d81e1e',c2:'#0c0c0c',pat:'spots'}],['elyB','elytron',{c:'#0f6b4f',c2:'#083a2b',f:'metallic'}]]],
+ ['kExtra',[['spike','spike',{c:'#2a1a12'}],['sting','stinger',{c:'#2a1a12'}],['tailS','tailS',{c:'#b8863a',c2:'#7a5222'}],['cerci','cerci',{c:'#3a2a1e'}]]]];
+const AITEM={};ACAT.forEach(([,l])=>l.forEach(it=>AITEM[it[0]]=it));
+const THUMB={};let thumbsAsked=false;
+const BODYT=['seg','head','glow'];
+function anchorOf(){const K=S.spec.kit,sel=K[S.ksel];
+  return sel&&['seg','head','glow','elytron'].includes(sel.t)?sel:K.filter(p=>p.t==='seg'||p.t==='head').reduce((a,b)=>!a||b.s*b.sx*b.sy*b.sz>a.s*a.sx*a.sy*a.sz?b:a,null)}
+/* Crée la pièce d'un élément de l'atelier, collée au point visé (ou accrochée d'elle-même) */
+function placeItem(id,hit){const it=AITEM[id];if(!it||!S.spec)return;const [,t,o]=it;
+  kSnap();if(hit){const hp=S.spec.kit[hit.pi];S.ksel=hp&&['seg','head','glow','elytron'].includes(hp.t)?hit.pi:-1}
+  const A=anchorOf(),base=A?Math.cbrt(A.s*A.sx*A.s*A.sy*A.s*A.sz)/.832:1,p=newPiece(t);
+  for(const k of ['c','c2','pat','f','k'])if(o[k]!=null)p[k]=o[k];
+  if(BODYT.includes(t)){p.s=1;p.sx=o.sx*base;p.sy=o.sy*base;p.sz=o.sz*base}else p.s*=o.mul||1;
+  /* Un segment ou une tête prolonge le corps, devant ou derrière la pièce visée, selon le côté cliqué */
+  if(hit&&BODYT.includes(t)&&t!=='glow'){const H=S.spec.kit[hit.pi];if(H&&(H.t==='seg'||H.t==='head')){const front=t==='head'||hit.pt.z>=H.z,half=H.s*H.sz/2,nh=p.s*p.sz/2;
+      p.x=0;p.y=H.y+(t==='head'?H.s*H.sy*.08:0);p.z=H.z+(front?1:-1)*(half+nh*.62)}else three.placeAt(p,hit)}
+  else if(hit){const H=S.spec.kit[hit.pi],onBody=H&&(H.t==='seg'||H.t==='head');
+    if(onBody&&['leg','legJ','legR','wingM','wingD','wingB','wingBh'].includes(t)){const half=H.s*H.sz/2,z=clamp(hit.pt.z,H.z-half*.8,H.z+half*.8);
+      /* pattes : sur le côté, sous le corps, à la hauteur cliquée le long du corps; ailes : sur le dos */
+      if(t.startsWith('leg')){p.x=H.s*H.sx/2*.82;p.y=H.y-H.s*H.sy*.22;p.z=z;if(t!=='legR')p.ry=-clamp((z-H.z)/half,-1,1)*35}
+      else{p.x=H.s*H.sx/2*.35;p.y=H.y+H.s*H.sy/2*.8;p.z=z}}
+    else three.placeAt(p,hit)}
+  S.spec.kit.push(p);S.ksel=S.spec.kit.length-1;kChanged(true)}
+function arm(id){S.karm=S.karm===id?null:id;$('#fig').classList.toggle('arm',!!S.karm);if(!S.karm&&three)three.mark(null);drawAtelier()}
+function drawAtelier(){
+  const s=S.spec,on=!!s&&(s.mode==='kit'||S.kstart),box=$('#atel');$('#bKit').setAttribute('aria-pressed',on);box.hidden=!on;
+  if(!on){if(S.karm)arm(null);return}box.textContent='';
+  const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+  const head=el('div','atop');head.append(el('b','atitle',tr('aTitle')));box.append(head);
+  if(s.mode!=='kit'){const r=el('div','row');for(const [lab,from] of [['kZero',false],['kFrom',true]]){const b=el('button','go',tr(lab));b.type='button';b.onclick=()=>startKit(from);r.append(b)}
+    box.append(el('p','st note',tr('kStart')),r);return}
+  const tabs=el('div','atabs');tabs.setAttribute('role','tablist');
+  for(const [cat] of ACAT){const b=el('button','atab',tr(cat));b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',S.acat===cat);b.onclick=()=>{S.acat=cat;drawAtelier()};tabs.append(b)}
+  head.append(tabs);
+  const grid=el('div','agrid');
+  for(const it of ACAT.find(c=>c[0]===S.acat)[1]){const [id]=it,b=el('button','acard');b.type='button';b.setAttribute('aria-pressed',S.karm===id);b.dataset.id=id;
+    const im=document.createElement('img');im.alt='';im.width=im.height=88;im.draggable=false;if(THUMB[id])im.src=THUMB[id];b.append(im,el('span','',TXT[lang].ai[id]));
+    b.addEventListener('click',()=>{if(b.dataset.drag)return;arm(id)});
+    libDrag(b,TXT[lang].ai[id],h=>placeItem(id,h));grid.append(b)}
+  box.append(grid,el('p','st ahint',S.karm?tr('aArmed',{n:TXT[lang].ai[S.karm]}):tr('aHint')));
+  if(!thumbsAsked&&three){thumbsAsked=true;const ids=Object.keys(AITEM),list=ids.map(id=>{const [,t,o]=AITEM[id],q={t};for(const k of ['c','c2','pat','f','k'])if(o[k]!=null)q[k]=o[k];
+      if(BODYT.includes(t)){q.sx=o.sx;q.sy=o.sy;q.sz=o.sz}if(t==='elytron'){q.sx=.45;q.sy=.4;q.sz=1;q.ry=-30}return kitPart(q)});
+    three.thumbs(list,112,(i,url)=>{THUMB[ids[i]]=url;const im=document.querySelector(`.acard[data-id="${ids[i]}"] img`);if(im)im.src=url})}
+}
+$('#bKit').addEventListener('click',()=>{const s=S.spec;setMode(!(s&&(s.mode==='kit'||S.kstart)))});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&S.karm)arm(null)});
+if(three){three.cv.addEventListener('pointermove',e=>{if(S.karm&&!e.buttons)three.mark(three.probe(e.clientX,e.clientY,-99))});three.cv.addEventListener('pointerleave',()=>{if(S.karm)three.mark(null)})}
 /* Historique pour « Annuler » */
 let kEditing=false;
 function kSnap(){S.khist.push(JSON.stringify(S.spec.kit));if(S.khist.length>40)S.khist.shift()}
@@ -3418,17 +3510,14 @@ function startKit(from){const s=S.spec;s.kit=from?decompose(s):[kitPart({t:'seg'
 function drawKit(){
   const s=S.spec,on=s&&(s.mode==='kit'||S.kstart);
   $('#mProc').setAttribute('aria-pressed',!on);$('#mKit').setAttribute('aria-pressed',!!on);
-  $('#ctl').hidden=$('.hintc').hidden=$('#bMut').hidden=!!on;const box=$('#kit');box.hidden=!on;if(!on)return;box.textContent='';
+  $('#ctl').hidden=$('.hintc').hidden=$('#bMut').hidden=!!on;const box=$('#kit');box.hidden=!on;if(!on){drawAtelier();return}box.textContent='';
   const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
   const btn=(txt,fn,cls)=>{const b=el('button',cls||'tg',txt);b.type='button';b.addEventListener('click',fn);return b};
   const top=el('div','row');top.append(btn(tr('kFrom'),()=>startKit(true)),btn(tr('kZero'),()=>startKit(false)));
   if(s.mode==='kit'){const u=btn(tr('kUndo'),()=>{if(!S.khist.length)return;s.kit=JSON.parse(S.khist.pop());S.ksel=Math.min(S.ksel,s.kit.length-1);kChanged(true)});u.disabled=!S.khist.length;top.append(u)}
   box.append(el('p','st note hintc',S.kstart?tr('kStart'):tr('kHint')),top);
+  drawAtelier();
   if(s.mode!=='kit')return;
-  /* bibliothèque */
-  box.append(el('h3','kh',tr('kAdd')));
-  for(const [cat,list] of KCAT){const r=el('div','klib');r.append(el('span','kcat',tr(cat)));
-    for(const t of list){const b=btn(TXT[lang].kp[t],()=>{if(b.dataset.drag)return;kSnap();s.kit.push(newPiece(t));S.ksel=s.kit.length-1;kChanged(true)},'chip');libDrag(b,t);r.append(b)}box.append(r)}
   /* liste des pièces */
   box.append(el('h3','kh',tr('kList',{n:s.kit.length})));
   const lst=el('div','klist');s.kit.forEach((p,i)=>{const b=btn(TXT[lang].kp[p.t]+(p.m&&Math.abs(p.x)>.001?' ×2':''),()=>{S.ksel=i===S.ksel?-1:i;three&&three.drawSel();drawKit()},'chip');b.setAttribute('aria-pressed',i===S.ksel);
@@ -3654,7 +3743,7 @@ $('#bMp4').addEventListener('click',async()=>{
 
 /* ---------- Démarrage ---------- */
 setStage();drawEx();say(xst,'xIdle');
-if(three){three.setPick(i=>{S.ksel=i;three.drawSel();drawKit()});
+if(three){three.setPick((i,h)=>{if(S.karm){if(h||BODYT.includes(AITEM[S.karm][1]))placeItem(S.karm,h);return}S.ksel=i;three.drawSel();drawKit()});
   three.setDrag((ph,pi)=>{if(ph==='start'){kSnap();S.ksel=pi}if(ph==='end')kChanged(true)})}
 {const b=store.get('insectarium.bg');setBg(['vitrine','planche','nuit','alpha'].includes(b)?b:'vitrine')}
 startGuest();
